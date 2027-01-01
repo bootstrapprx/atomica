@@ -1,0 +1,101 @@
+/* Element detail (SEO article) — shared by /elements/<slug>/.
+   Tokens and metrics from the captured Hydrogen page. */
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --ink: #1d1b26;
+  --soft: #6b6878;
+  --line: #e6e3dc;
+  --accent: #4f46a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121117;
+    --card: #1c1b23;
+    --ink: #f3f1f8;
+    --soft: #a5a2b3;
+    --line: #2c2a35;
+    --accent: #a99ef5;
+  }
+}
+* { box-sizing: border-box; }
+body.el-body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.el-main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+.el-main a { color: var(--accent); }
+
+nav.crumbs { font-size: 14px; color: var(--soft); margin-bottom: 18px; }
+nav.crumbs a { color: var(--soft); }
+nav.crumbs a:hover { color: var(--accent); }
+nav.crumbs .sep { margin: 0 6px; opacity: .7; }
+
+header.hero { display: flex; gap: 18px; align-items: center; margin-bottom: 12px; }
+.tile {
+  flex: none; width: 96px; height: 96px; border-radius: 22px;
+  background: var(--card); border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.tile b { font-size: 40px; line-height: 1; font-weight: 800; }
+.tile small { color: var(--soft); font-size: 13px; }
+.hero h1 { font-size: 32px; line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -.01em; }
+p.lede { color: var(--soft); margin: 6px 0 0; }
+
+.cta {
+  display: inline-block; margin: 18px 0 6px; padding: 12px 18px;
+  border-radius: 999px; background: var(--ink); color: var(--bg) !important;
+  text-decoration: none; font-weight: 600;
+}
+.cta:hover { opacity: .9; }
+
+.el-main section h2 { font-size: 20px; margin: 28px 0 10px; font-weight: 750; letter-spacing: -.01em; }
+table.facts {
+  width: 100%; border-collapse: collapse; background: var(--card);
+  border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+}
+table.facts th, table.facts td {
+  text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top;
+}
+table.facts tr:last-child th, table.facts tr:last-child td { border-bottom: 0; }
+table.facts th { font-weight: 500; color: var(--soft); width: 46%; }
+.el-main ul { padding-left: 20px; margin: 0; }
+.el-main li { margin: 3px 0; }
+
+.neighbours {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 28px; font-size: 15px;
+}
+.neighbours a { font-weight: 600; }
+
+.el-footer {
+  margin-top: 40px; color: var(--soft); font-size: 14px;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.el-footer a { color: var(--accent); }
+.el-footer .flinks a { margin: 0 2px; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px; padding: 0; list-style: none; margin: 0;
+}
+.grid a {
+  display: block; padding: 10px 12px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px;
+  text-decoration: none; color: var(--ink);
+}
+.grid a:hover { border-color: var(--accent); }
+.grid span { color: var(--soft); font-size: 13px; margin-right: 6px; }
+
+@media (max-width: 480px) {
+  .hero { gap: 14px; }
+  .tile { width: 76px; height: 76px; border-radius: 18px; }
+  .tile b { font-size: 32px; }
+  .hero h1 { font-size: 26px; }
+}
+html[lang=en] [lang=pt-BR],html[lang=pt-BR] [lang=en]{display:none}
+td,th,h1,.neighbours a{overflow-wrap:anywhere}
+.facts{table-layout:fixed}

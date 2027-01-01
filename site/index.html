@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" class="welcome-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atomica: Interactive Periodic Table</title>
+  
+  <meta name="theme-color" content="#eef3fa">
+  <link rel="icon" type="image/svg+xml" href="/atom.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/welcome.css">
+  <link rel="stylesheet" href="/css/deeplink.css">
+  <link rel="stylesheet" href="/css/table.css">
+</head>
+<body class="welcome-body">
+  <h1 class="sr-only">Atomica - Complete Interactive Periodic Table with 118 Elements, 3D Atom Models, Ions, and Chemistry Tools</h1>
+
+  <!-- Covered application shell: the interactive table lives behind the welcome gate. -->
+  <div inert class="app-shell" id="app-shell" aria-hidden="true">
+    <nav class="global-nav" id="global-nav" aria-label="Primary">
+      <div class="nav-brand-section">
+        <a class="nav-logo-link" href="/" aria-label="Atomica home">
+          <img class="nav-logo" src="/atom.svg" alt="" width="30" height="30">
+        </a>
+        <a class="nav-brand" href="/">Atomica</a>
+      </div>
+      <div class="nav-center-group">
+        <button class="nav-icon-btn nav-partner-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7.2L12 16.3 5.7 20.5 8 13.3 2 8.9h7.6z"/></svg>
+          <span class="nav-btn-text">Partner</span>
+        </button>
+        <a class="nav-icon-btn nav-discord-btn" href="https://discord.gg/xfKQD65udk" target="_blank" rel="noopener" aria-label="Join Discord">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 1 4.3 2.2 16.4 16.4 0 0 0-14.9 0A18 18 0 0 1 8.9 3.5L8.7 3a19.8 19.8 0 0 0-4.9 1.4C.9 9 .1 13.4.5 17.7a20 20 0 0 0 6 3l.8-1.3c-.9-.3-1.8-.7-2.6-1.2l.6-.4a14.2 14.2 0 0 0 12.4 0l.6.4c-.8.5-1.7.9-2.6 1.2l.8 1.3a20 20 0 0 0 6-3c.5-5-.7-9.4-2.2-13.3ZM8.5 15.1c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm7 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/></svg>
+          <span class="sr-only">Join Discord</span>
+        </a>
+        <a class="nav-icon-btn nav-x-btn" href="https://x.com/zperiodapp" target="_blank" rel="noopener" aria-label="Follow for updates">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.3l-7.2 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2l7.7-8.8L1.5 2h6.8l4.7 6.2L18.2 2Zm-1.2 18h1.8L7.1 3.9H5.2L17 20Z"/></svg>
+          <span class="sr-only">Follow for updates</span>
+        </a>
+        <a class="nav-icon-btn nav-coffee-btn" href="https://buymeacoffee.com/zperiod" target="_blank" rel="noopener" aria-label="Buy Me a Coffee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span class="sr-only">Buy Me a Coffee</span>
+        </a>
+      </div>
+      <div class="nav-segmented" role="tablist" aria-label="Atomica sections">
+        <button class="nav-pill-btn active" type="button" data-page="table">Table</button>
+        <button class="nav-pill-btn" type="button" data-page="ions">Ions</button>
+        <button class="nav-pill-btn" type="button" data-page="tools">Tools</button>
+        <button class="nav-pill-btn" type="button" data-page="worksheet">Worksheet</button>
+        <button class="nav-pill-btn" type="button" data-page="settings">Settings</button>
+      </div>
+      <div class="app-options">
+        <button id="choose-language" aria-label="Change language" title="Change language">◎</button>
+        <button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+        <button id="theme" aria-label="Dark mode" title="Dark mode">☾</button>
+      </div>
+    </nav>
+    <main id="app-root">
+      <div class="shell-table-hint">Interactive periodic table</div>
+    </main>
+
+    <div class="shell-dock">
+      <button type="button" class="shell-dock-btn" id="customize">Customize Layout</button>
+      <a class="shell-dock-btn shell-flame" href="/flame/">Flame Studio <span class="shell-beta">Beta</span></a>
+      <a class="shell-dock-btn shell-ios" href="/app">
+        <img src="/atom.svg" alt="" width="20" height="20"> Atomica for iPhone
+      </a>
+    </div>
+    <footer class="shell-footer">
+      <nav aria-label="Footer">
+        <a href="/elements/">All elements</a>
+        <a href="/app">iPhone app</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <span>© 2026 Atomica</span>
+    </footer>
+
+  </div>
+
+  <!-- Language welcome gate (the captured home screen) -->
+  <div id="zperiod-onboarding-overlay">
+    <div class="onboarding-aurora" aria-hidden="true">
+      <div class="onboarding-glow glow-a"></div>
+      <div class="onboarding-glow glow-b"></div>
+      <div class="onboarding-glow glow-c"></div>
+    </div>
+
+    <div class="danmaku-container visible" id="danmaku-field" aria-hidden="true">
+      <span class="danmaku-item" style="left:13.2%; top:24%; font-size:1.68rem;">Interactive Chemistry</span>
+      <span class="danmaku-item" style="left:9.9%; top:54.8%; font-size:1.57rem;">Maligayang pagdating sa Atomica</span>
+      <span class="danmaku-item" style="left:-15.6%; top:67.6%; font-size:1.64rem;">Interaktiivista kemiaa</span>
+      <span class="danmaku-item danmaku-tablet" style="left:-2%; top:34%; font-size:1.3rem;">Master the Elements</span>
+      <span class="danmaku-item danmaku-tablet" style="left:6%; top:70%; font-size:1.2rem;">Chimie interactivă</span>
+      <span class="danmaku-item danmaku-mobile" style="left:8%; top:15%; font-size:1.5rem;">Interaktiivista kemiaa</span>
+      <span class="danmaku-item danmaku-mobile" style="left:-4%; top:30%; font-size:1.4rem;">Chimie interactivă</span>
+    </div>
+
+    <div id="animation-stage" class="onboarding-stage shifted">
+      <div class="logo-container expanded" id="onboarding-logo">
+        <img src="/atom.svg" class="logo-z" alt="" width="86" height="86">
+        <span class="logo-text">Atomica</span>
+      </div>
+    </div>
+
+    <div class="lang-selection visible" id="lang-select-screen">
+      <p class="lang-selection-eyebrow">An interactive periodic table</p>
+      <h2 class="lang-selection-title">Select a language to get started</h2>
+      <div class="lang-grid" id="lang-grid" role="group" aria-label="Languages">
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="zh" type="button">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant" type="button">繁體中文</button>
+        <button class="lang-btn" data-lang="fr" type="button">Français</button>
+        <button class="lang-btn" data-lang="ru" type="button">Русский</button>
+        <button class="lang-btn" data-lang="fa" type="button" dir="rtl">فارسی</button>
+        <button class="lang-btn" data-lang="ur" type="button" dir="rtl">اردو</button>
+        <button class="lang-btn" data-lang="tl" type="button">Tagalog</button>
+        <button class="lang-btn" data-lang="vi" type="button">Tiếng Việt</button>
+        <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+        <button class="lang-btn" data-lang="ko" type="button">한국어</button>
+        <button class="lang-btn" data-lang="ar" type="button" dir="rtl">العربية</button>
+        <button class="lang-btn" data-lang="de" type="button">Deutsch</button>
+        <button class="lang-btn" data-lang="tr" type="button">Türkçe</button>
+        <button class="lang-btn" data-lang="pt-BR" type="button">Português (Brasil)</button>
+        <button class="lang-btn" data-lang="es" type="button">Español</button>
+        <button class="lang-btn" data-lang="hi" type="button">हिन्दी</button>
+        <button class="lang-btn" data-lang="id" type="button">Indonesia</button>
+        <button class="lang-btn" data-lang="it" type="button">Italiano</button>
+        <button class="lang-btn" data-lang="nl" type="button">Nederlands</button>
+        <button class="lang-btn" data-lang="pl" type="button">Polski</button>
+        <button class="lang-btn" data-lang="cs" type="button">Čeština</button>
+        <button class="lang-btn" data-lang="no" type="button">Norsk</button>
+        <button class="lang-btn" data-lang="th" type="button">ภาษาไทย</button>
+        <button class="lang-btn" data-lang="uk" type="button">Українська</button>
+        <button class="lang-btn" data-lang="hu" type="button">Magyar</button>
+        <button class="lang-btn" data-lang="sv" type="button">Svenska</button>
+        <button class="lang-btn" data-lang="ro" type="button">Română</button>
+        <button class="lang-btn" data-lang="el" type="button">Ελληνικά</button>
+        <button class="lang-btn" data-lang="da" type="button">Dansk</button>
+        <button class="lang-btn" data-lang="fi" type="button">Suomi</button>
+        <button class="lang-btn" data-lang="he" type="button" dir="rtl">עברית</button>
+        <button class="lang-btn" data-lang="sk" type="button">Slovenčina</button>
+        <button class="lang-btn" data-lang="bg" type="button">Български</button>
+        <button class="lang-btn" data-lang="hr" type="button">Hrvatski</button>
+        <button class="lang-btn" data-lang="sr" type="button">Српски</button>
+        <button class="lang-btn" data-lang="lt" type="button">Lietuvių</button>
+        <button class="lang-btn" data-lang="bn" type="button">বাংলা</button>
+        <button class="lang-btn" data-lang="ms" type="button">Bahasa Melayu</button>
+        <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/welcome.js"></script>
+
+</body>
+</html>

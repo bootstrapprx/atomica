@@ -1,0 +1,216 @@
+import { sampleField } from './density-model.js';
+
+export const shellColors = ['#fbe946', '#64eac8', '#69adef', '#fd8dbf', '#ee9d58', '#b3ed69', '#ac9af3'];
+const palette = [
+  '#f5ffd6',
+  '#fffdb5',
+  '#ecff43',
+  '#fff008',
+  '#eaba02',
+  '#95ea06',
+  '#24c999',
+  '#00a7bc',
+  '#2261c2',
+  '#f63b91',
+  '#f87611',
+];
+
+// Coordinates are in picometres. Only the camera and the decorative streaks
+// change on each frame. A paused scene is redrawn solely on user input.
+export function densityScene(canvas, prefs) {
+  const ctx = canvas.getContext('2d', { alpha: false });
+  let playing = prefs.playing,
+    time = 0,
+    last = 0,
+    frame,
+    disposed = false;
+  let width, height, dpr, field, colors, batches, trails, mode;
+  let yaw = -0.42,
+    tilt = 0.31,
+    zoom = 1,
+    pointer = null,
+    shape = null;
+  function invalidate() {
+    if (frame == null && !disposed) frame = requestAnimationFrame(draw);
+  }
+  const resize = () => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    invalidate();
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  resize();
+
+  function setField(levels, nextMode, orbital) {
+    mode = nextMode;
+    shape = orbital;
+    field = sampleField(levels, orbital, width < 430 ? 15600 : 32000);
+    colors =
+      mode === 'shells'
+        ? shellColors
+        : mode === 'orbitals'
+          ? ['#80fff7', '#42ccfb', '#e77eff', '#ffb3e4']
+          : palette;
+    batches = colors.map(() => []);
+    const { points, extent } = field;
+    for (let i = 0; i < points.length; i += 6) {
+      let color;
+      if (mode === 'shells') color = points[i + 4] - 1;
+      else if (mode === 'orbitals') color = (points[i + 5] > 0 ? 0 : 2) + (Math.random() < 0.35 ? 1 : 0);
+      else {
+        const fraction = points[i + 3] / extent;
+        const jitter = Math.random();
+        color = Math.max(0, Math.min(8, Math.floor(fraction * 5.4 + jitter * 3.9 - 1.26)));
+        if (jitter < 0.115) color = Math.random() < 0.54 ? 9 : 10;
+      }
+      batches[color].push(i);
+    }
+    reset();
+    return field.peakPm;
+  }
+
+  function draw(now) {
+    frame = undefined;
+    if (!width || !height || !field) return;
+    if (playing && last && now - last < 31) return invalidate();
+    if (playing && last) time += Math.min(80, now - last) * 0.001 * prefs.speed;
+    last = now;
+    const { points, extent } = field;
+    const size = Math.min(width, height);
+    const scale = (size * (mode === 'density' ? 0.67 : 0.46) * zoom) / extent;
+    const rotation = yaw + time * 0.21;
+    const ca = Math.cos(rotation),
+      sa = Math.sin(rotation),
+      cb = Math.cos(tilt),
+      sb = Math.sin(tilt);
+    ctx.setTransform(dpr, 0, 0, dpr, width * dpr * 0.5, height * dpr * 0.5);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#05060b';
+    ctx.fillRect(-width, -height, width * 2, height * 2);
+
+    const dot = Math.max(1, Math.min(1.45, size / 405));
+    for (let k = colors.length - 1; k >= 0; k--) {
+      const ids = batches[k];
+      ctx.fillStyle = colors[k];
+      ctx.globalAlpha = mode !== 'density' ? 0.66 : k < 3 ? 0.92 : k < 6 ? 0.79 : 0.69;
+      for (let j = 0; j < ids.length; j++) {
+        const i = ids[j];
+        const x = (ca * points[i] + sa * points[i + 2]) * scale;
+        const y = (cb * points[i + 1] + sb * (sa * points[i] - ca * points[i + 2])) * scale;
+        if (Math.abs(x) > width / 2 || Math.abs(y) > height / 2) continue;
+        const r = j % 6 ? dot : dot * 1.46;
+        ctx.fillRect(x - r / 2, y - r / 2, r, r);
+      }
+    }
+    // Curved light accents are tied to sampled positions. They are optional,
+    // and deliberately kept separate from the probability samples.
+    if (trails && points.length) {
+      const light = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.7);
+      for (const [t, c] of [
+        [0, '#ffffff'],
+        [0.19, '#fffcbd'],
+        [0.39, '#f9f506'],
+        [0.59, '#aaf609'],
+        [0.83, '#03c8ad'],
+        [1, '#007da3'],
+      ]) {
+        light.addColorStop(t, c);
+      }
+      ctx.strokeStyle = light;
+      const count = width < 430 ? 530 : 980;
+      for (let j = 0; j < count; j++) {
+        const i = 6 * Math.floor(((j * 0.61803398875) % 1) * (points.length / 6));
+        const x = (ca * points[i] + sa * points[i + 2]) * scale;
+        const y = (cb * points[i + 1] + sb * (sa * points[i] - ca * points[i + 2])) * scale;
+        const length = Math.hypot(x, y);
+        if (length < size * 0.035 || length > size * 0.99) continue;
+        const wave = Math.sin(2.2 * time + 3.8 * j);
+        const bend = 0.31 * wave + 0.14 * Math.cos(1.76 * j + time * 1.7);
+        const end = 1.47 + 0.59 * Math.sin(5.1 * j + time);
+        ctx.globalAlpha = 0.18 + (0.42 * (j % 7)) / 6;
+        ctx.lineWidth = (j % 5 ? 0.9 : 1.4) * Math.min(1, size / 420);
+        ctx.beginPath();
+        ctx.moveTo(x * 0.66 - y * bend * 0.29, y * 0.66 + x * bend * 0.29);
+        ctx.bezierCurveTo(
+          x * 0.74 + y * bend * 0.52,
+          y * 0.74 - x * bend * 0.52,
+          x * 0.8 - y * bend * 0.38,
+          y * 0.8 + x * bend * 0.38,
+          x,
+          y,
+        );
+        ctx.bezierCurveTo(
+          x * 1.2 + y * bend * 0.38,
+          y * 1.2 - x * bend * 0.38,
+          x * 1.15 - y * bend,
+          y * 1.15 + x * bend,
+          x * end + y * bend * 0.6,
+          y * end - x * bend * 0.6,
+        );
+        ctx.stroke();
+      }
+    }
+    if (playing && points.length) invalidate();
+  }
+  function changeZoom(amount) {
+    zoom = Math.max(0.35, Math.min(4, zoom * amount));
+    invalidate();
+  }
+  canvas.onwheel = (event) => {
+    event.preventDefault();
+    changeZoom(Math.exp(-event.deltaY * 0.001));
+  };
+  canvas.onpointerdown = (event) => {
+    canvas.setPointerCapture(event.pointerId);
+    pointer = [event.clientX, event.clientY];
+  };
+  canvas.onpointermove = (event) => {
+    if (!pointer) return;
+    yaw += (event.clientX - pointer[0]) * 0.009;
+    tilt += (event.clientY - pointer[1]) * 0.009;
+    pointer = [event.clientX, event.clientY];
+    invalidate();
+  };
+  canvas.onpointerup = canvas.onlostpointercapture = canvas.onpointercancel = () => (pointer = null);
+  function reset() {
+    // Present the lobes side by side on first selection, especially for pz and dz².
+    yaw = shape === null ? -0.42 : [3, 6, 8, 11, 12].includes(shape) ? 1.42 : -0.18;
+    tilt = shape === null ? 0.31 : [5, 10].includes(shape) ? 1.42 : 0.18;
+    time = 0;
+    zoom = 1;
+    invalidate();
+  }
+  canvas.ondblclick = reset;
+  canvas.onkeydown = (event) => {
+    if (event.key.startsWith('Arrow')) {
+      event.preventDefault();
+      event.stopPropagation();
+      yaw += { ArrowLeft: -0.18, ArrowRight: 0.18 }[event.key] || 0;
+      tilt += { ArrowUp: -0.18, ArrowDown: 0.18 }[event.key] || 0;
+      invalidate();
+    }
+  };
+  return {
+    setField,
+    reset,
+    changeZoom,
+    motion(value) {
+      playing = value;
+      last = 0;
+      invalidate();
+    },
+    streaks(value) {
+      trails = value;
+      invalidate();
+    },
+    destroy() {
+      disposed = true;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    },
+  };
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    >
+    <title>Page not found · Zperiod</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #f8fafc;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.2), transparent 42%),
+          #070b16;
+      }
+      main {
+        width: min(560px, 100%);
+        padding: 44px 36px;
+        text-align: center;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 28px;
+        background: rgba(15, 23, 42, 0.82);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      }
+      img { width: 64px; height: 64px; }
+      p { color: #b8c4d8; line-height: 1.7; }
+      .code { margin: 18px 0 4px; color: #7dd3fc; font-size: clamp(3rem, 12vw, 5.5rem); font-weight: 800; }
+      a {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 20px;
+        color: #07111f;
+        font-weight: 750;
+        text-decoration: none;
+        border-radius: 999px;
+        background: #7dd3fc;
+      }
+      a:focus-visible { outline: 3px solid #f8fafc; outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/logo.svg" alt="Zperiod">
+      <div class="code">404</div>
+      <h1>This page is not in the table.</h1>
+      <p>The address may be outdated or incomplete. Return to Zperiod and continue exploring chemistry.</p>
+      <a href="/">Back to Zperiod</a>
+    </main>
+  </body>
+</html>

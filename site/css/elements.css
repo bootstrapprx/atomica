@@ -1,0 +1,88 @@
+/* /elements/ — All 118 elements index. Tokens and rules from the captured page. */
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --ink: #1d1b26;
+  --soft: #6b6878;
+  --line: #e6e3dc;
+  --accent: #4f46a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121117; --card: #1c1b23; --ink: #f3f1f8;
+    --soft: #a5a2b3; --line: #2c2a35; --accent: #a99ef5;
+  }
+}
+
+.elements-page {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+.elements-page a { color: var(--accent); }
+
+.elements-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+}
+
+.crumbs { font-size: 14px; color: var(--soft); margin-bottom: 18px; }
+.crumbs a { color: var(--soft); }
+.crumbs .sep { margin: 0 2px; }
+
+.elements-main h1 { font-size: 32px; line-height: 1.15; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+.lede { color: var(--soft); margin: 6px 0 0; }
+
+.elements-page a.cta {
+  display: inline-block;
+  margin: 18px 0 6px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+}
+.elements-page a.cta:hover { filter: brightness(1.25); color: var(--bg); }
+
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+.elements-grid a {
+  display: block;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 16px;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.elements-grid a:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(29,27,38,.08); }
+.elements-grid .num { color: var(--soft); font-size: 13px; margin-right: 6px; }
+
+.elements-footer {
+  margin-top: 40px;
+  color: var(--soft);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.elements-footer nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.elements-footer a { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .elements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.crumbs a,.elements-footer a{text-decoration:underline}
+.elements-grid a{overflow-wrap:anywhere}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atomica para iPhone</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/atom.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="app-page">
+  <div class="app-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="app-gnav" id="top">
+    <a class="app-gnav-brand" href="/">
+      <img src="/atom.svg" alt="" width="32" height="32"><span class="app-gnav-tm">Atomica</span>
+    </a>
+    <nav class="app-gnav-pill" aria-label="Atomica">
+      <a href="/">Web App</a>
+      <a href="/app" aria-current="page">App para iPhone</a>
+    </nav>
+    <div class="app-gnav-right">
+      <a class="app-gnav-cta" href="https://apps.apple.com/app/id6790837700">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v14m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>
+        <span>Obter o app</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+    <!-- HERO -->
+    <section class="app-hero">
+      <div class="hero-copy">
+        <img class="app-icon" src="/atom.svg" alt="Atomica" width="84" height="84">
+        <span class="app-kicker">Para iPhone</span>
+        <h1>Química,<br><span class="app-grad">no seu bolso.</span></h1>
+        <p class="app-lede">Explore os 118 elementos, gire modelos em 3D e use as ferramentas de química para estudar no iPhone, em casa ou na aula.</p>
+        <div class="app-actions">
+          <a class="app-store" href="https://apps.apple.com/app/id6790837700" aria-label="Baixar na App Store">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v14m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>
+            <span><small>Baixar na</small><b>App Store</b></span>
+          </a>
+          <p class="app-fine">iOS 17 ou posterior</p>
+        </div>
+        <aside class="app-notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5M12 17.2v.01"/></svg>
+          <div><b>Antes de baixar</b><span>Confira o nome do desenvolvedor e os requisitos do aparelho na página da loja.</span></div>
+        </aside>
+      </div>
+      <div class="app-trio" aria-hidden="true">
+        <div class="trio-glow"></div>
+        <img class="t-left" src="/illustrations/plain-04-gold.svg" alt="" width="300" height="620">
+        <img class="t-right" src="/illustrations/plain-06-ph.svg" alt="" width="300" height="620">
+        <img class="t-mid" src="/illustrations/plain-03-table.svg" alt="" width="300" height="620" fetchpriority="high">
+      </div>
+      <a class="app-scroll-hint" href="#scenes"><span>Role para explorar</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- SCENES -->
+    <section class="app-scenes" id="scenes">
+
+      <article class="app-scene dark" data-scene="orbital" style="--accent:linear-gradient(95deg,#e879f9,#fb923c 60%,#fde047);--dot:#e879f9;--shade:rgba(160,30,170,.45)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>01</b> Orbitais</span>
+          <h2>Orbitais,<br><em>em puro 3D.</em></h2>
+          <p>Nuvem eletrônica da função de onda. 16 formatos, até n = 7.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/01-orbital.svg" alt="Um orbital 4f como nuvem de densidade eletrônica em 3D" width="1944" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+      <article class="app-scene dark wide" data-scene="spectrum" style="--accent:linear-gradient(90deg,#c038f8,#3b7bff 25%,#00c73e 50%,#e8f900 68%,#ff2d0a);--dot:#60a5fa;--shade:rgba(0,0,0,.6)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>02</b> Espectro</span>
+          <h2>Todo átomo<br><em>tem sua luz.</em></h2>
+          <p>Gire seu iPhone para ver o espectro. Deslize de elemento em elemento.</p>
+        </div>
+        <div class="scene-phone">
+          <div class="rays" aria-hidden="true">
+            <i class="ray" style="left:12.2%;--c:#C038F8"></i><i class="ray" style="left:24.7%;--c:#6A44F0"></i><i class="ray" style="left:29.29%;--c:#1A86FF"></i><i class="ray" style="left:36.35%;--c:#00C840"></i><i class="ray" style="left:44.87%;--c:#00D24A"></i><i class="ray" style="left:54.86%;--c:#E6FA1A"></i><i class="ray" style="left:69.52%;--c:#FF3A10"></i><i class="ray" style="left:72.09%;--c:#F0360C"></i>
+          </div>
+          <img src="/illustrations/02-spectrum.svg" alt="O espectro de emissão do hélio na horizontal" width="2329" height="1125" loading="eager" decoding="async">
+        </div>
+      </article>
+
+      <article class="app-scene light flip" data-scene="table" style="--accent:linear-gradient(90deg,#7b5cff,#e0559b 60%,#ff8a4c);--dot:#c026d3;--shade:rgba(90,60,120,.28)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>03</b> Tabela</span>
+          <h2>Tabela periódica,<br><em>reinventada.</em></h2>
+          <p>Cada elemento em detalhes. Grátis para explorar.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/03-table.svg" alt="A tabela periódica com blocos de elementos flutuando" width="2894" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+      <article class="app-scene dark" data-scene="gold" style="--accent:linear-gradient(100deg,#fff1c1,#f2c55c 35%,#c98b1c 70%,#ffe39a);--dot:#fcd34d;--shade:rgba(0,0,0,.55)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>04</b> Fotos</span>
+          <h2>Fotos reais.<br><em>Elementos reais.</em></h2>
+          <p>Centenas de fotos de todos os 118 elementos e suas histórias.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/04-gold.svg" alt="Ficha do ouro com uma ilustração dos cristais" width="2426" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+      <article class="app-scene light flip" data-scene="molecule" style="--accent:linear-gradient(90deg,#e2424a,#9333ea);--dot:#e11d48;--shade:rgba(120,40,80,.25)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>05</b> Moléculas</span>
+          <h2>Moléculas<br><em>para você girar.</em></h2>
+          <p>93 compostos orgânicos em 2D e 3D, com treino de nomenclatura.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/05-molecule.svg" alt="Aspirina como modelo 3D de esferas e bastões" width="2426" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+      <article class="app-scene light" data-scene="ph" style="--accent:linear-gradient(90deg,#db2777,#a855f7);--dot:#ec4899;--shade:rgba(190,40,120,.25)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>06</b> Lab de pH</span>
+          <h2>Veja a cor<br><em>mudar.</em></h2>
+          <p>Um laboratório de pH com cinco indicadores, de tornassol a fenolftaleína.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/06-ph.svg" alt="Fenolftaleína ficando rosa em um béquer 3D" width="2426" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+      <article class="app-scene light flip" data-scene="balance" style="--accent:linear-gradient(90deg,#16a34a,#84cc16);--dot:#16a34a;--shade:rgba(20,110,60,.25)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>07</b> Jogos</span>
+          <h2>Balanceie.<br><em>Toque a toque.</em></h2>
+          <p>Cinco jogos para fixar a química de verdade.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/07-balance.svg" alt="Balanceamento da combustão do metano" width="2426" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+      <article class="app-scene light" data-scene="rank" style="--accent:linear-gradient(90deg,#6b4fe8,#db2777);--dot:#7c3aed;--shade:rgba(90,60,160,.25)">
+        <div class="scene-copy">
+          <span class="scene-num"><b>08</b> Ranking</span>
+          <h2>Ordene tudo<br><em>em um toque.</em></h2>
+          <p>Eletronegatividade, densidade, ponto de fusão e ano de descoberta.</p>
+        </div>
+        <div class="scene-phone"><img src="/illustrations/08-rank.svg" alt="Elementos classificados por eletronegatividade, flúor em primeiro" width="2416" height="4027" loading="eager" decoding="async"></div>
+      </article>
+
+    </section>
+
+    <!-- PROMISE -->
+    <div class="promise-wrap">
+      <section class="app-promise">
+        <div class="pixels" aria-hidden="true">
+          <i style="--c:#4c1d95"></i><i style="--c:#3b5bdb"></i><i style="--c:#0ea5d9"></i><i style="--c:#1ec5c6"></i><i style="--c:#3dd290"></i><i style="--c:#83dd59"></i><i style="--c:#cce740"></i>
+        </div>
+        <h2><span style="display:inline;color:inherit">Sem anúncios. Sem conta.</span><span>Apenas química.</span></h2>
+        <p>Consulte a tabela e explore as moléculas sem criar um perfil. As preferências de visualização ficam salvas neste dispositivo.</p>
+        <a href="/privacy">Ler política de privacidade</a>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      <span>© 2026 Atomica</span>
+      <nav aria-label="Rodapé">
+        <a class="privacy-chip" href="/privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Privacidade
+        </a>
+        <a href="mailto:hello@example.org">Contato</a>
+        <a href="/">Web app</a>
+      </nav>
+      <p class="legal">As imagens desta página são ilustrativas. Na loja, confira a versão do aplicativo, os requisitos de instalação e os dispositivos compatíveis antes de baixar o aplicativo no seu iPhone.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

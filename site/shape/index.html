@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Model · Molecular Shapes · Atomica</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/atom.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shape.css">
+</head>
+<body class="shape-body">
+  <a class="sh-skip" href="#sh-app">Skip to content</a>
+  <div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Linear, AX₂, 2 electron groups</div>
+  <svg class="sr-only" aria-hidden="true"><defs><radialGradient id="gSilver" cx=".33" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset="1" stop-color="#cdd4e4"/></radialGradient></defs></svg>
+  <div class="sh-bg" aria-hidden="true"></div>
+
+  <!-- Floating navigation -->
+  <header class="sh-nav">
+    <a class="sh-back" href="/" aria-label="Back to Atomica">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <span class="sh-back-label">Atomica</span>
+    </a>
+    <a class="sh-brand" href="/shape/" aria-label="Molecular Shapes home">
+      <svg class="sh-brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 9 10 44l27 12Z" fill="#1f6f78" fill-opacity=".28"/>
+        <path d="M32 9 37 56l18-12Z" fill="#1f6f78" fill-opacity=".6"/>
+        <g fill="#2c2420"><circle cx="32" cy="9" r="4.6"/><circle cx="10" cy="44" r="4.6"/><circle cx="55" cy="44" r="4.6"/><circle cx="37" cy="56" r="5.4"/></g>
+        <circle cx="33" cy="38" r="7.6" fill="#1f6f78"/>
+      </svg>
+      <b class="sh-wordmark">Molecular Shapes</b>
+    </a>
+    <nav class="sh-tabs" id="sh-tabs" role="tablist" aria-label="Sections">
+      <button class="sh-tab active" role="tab" aria-selected="true" data-view="model">
+        <svg class="sh-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+        <span class="sh-tab-label">Model</span>
+      </button>
+      <button class="sh-tab" role="tab" aria-selected="false" data-view="real">
+        <svg class="sh-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></svg>
+        <span class="sh-tab-label sh-tab-full">Real Molecules</span><span class="sh-tab-short">Real</span>
+      </button>
+      <button class="sh-tab" role="tab" aria-selected="false" data-view="learn">
+        <svg class="sh-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+        <span class="sh-tab-label">Learn</span>
+      </button>
+      <button class="sh-tab" role="tab" aria-selected="false" data-view="practice">
+        <svg class="sh-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+        <span class="sh-tab-label">Practice</span>
+      </button>
+    </nav>
+    <div class="sh-actions">
+      <button class="sh-icon sh-lang" type="button" title="Language" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+        <svg class="sh-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+      </button>
+      <button class="sh-icon" type="button" title="Fullscreen" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <button class="sh-icon" type="button" title="Theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="sh-icon" type="button" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sh-main" id="sh-app">
+    <section class="sh-screen">
+    <div class="sh-stage" aria-label="Molecule viewer">
+      <canvas id="shMol" role="img" aria-label="Molecule" tabindex="0"></canvas>
+      <div class="sh-hint" id="shHint">Drag to rotate · drag an atom to move it · double-click an atom to remove it</div>
+    </div>
+
+    <div class="sh-cols">
+      <!-- Left column -->
+      <aside class="sh-col sh-left">
+        <section class="sh-card sh-name">
+          <h3 class="sh-card-h">Name</h3>
+          <div class="sh-name-row">
+            <div>
+              <p class="sh-name-label">Electron geometry</p>
+              <p class="sh-name-value">Linear</p>
+            </div>
+            <label class="sh-switch"><input type="checkbox" checked aria-label="Electron geometry label"><i></i></label>
+          </div>
+          <div class="sh-name-div"></div>
+          <div class="sh-name-row">
+            <div>
+              <p class="sh-name-label">Molecule geometry</p>
+              <p class="sh-name-value">Linear</p>
+            </div>
+            <label class="sh-switch"><input type="checkbox" checked aria-label="Molecule geometry label"><i></i></label>
+          </div>
+        </section>
+
+        <section class="sh-card sh-insights">
+          <h3 class="sh-card-h">Insights</h3>
+          <div class="sh-ax">
+            <span class="sh-ax-formula">AX<sub>2</sub></span>
+            <span class="sh-ax-meta">2 groups · 2×X</span>
+          </div>
+          <div class="sh-stats">
+            <div class="sh-stat"><span class="sh-k">Electron <br>groups</span><b>2</b></div>
+            <div class="sh-stat"><span class="sh-k">Hybridization</span><b>sp</b></div>
+            <div class="sh-stat"><span class="sh-k">Ideal angle</span><b>180°</b></div>
+            <div class="sh-stat"><span class="sh-k">Polarity</span><b><span class="sh-polar">Nonpolar</span></b></div>
+          </div>
+          <div class="sh-angle">
+            <span class="sh-angle-k">Bond angles right now</span>
+            <span class="sh-angle-v" id="shAngle">180°</span>
+          </div>
+          <p class="sh-explain">Two bonds point in opposite directions, 180° apart. There are no lone pairs on the central atom, so both geometries are linear.</p>
+          <p class="sh-try-k">Try these molecules</p>
+          <div class="sh-chips">
+            <button class="sh-chip" type="button" data-mol="co2">CO<sub>2</sub></button>
+            <button class="sh-chip" type="button" data-mol="cs2">CS<sub>2</sub></button>
+            <button class="sh-chip" type="button" data-mol="becl2">BeCl<sub>2</sub></button>
+            <button class="sh-chip" type="button" data-mol="hcn">HCN</button>
+          </div>
+        </section>
+
+        <section class="sh-card sh-collection" role="button" tabindex="0" aria-label="Shape collection">
+          <svg class="sh-ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="19" fill="none" stroke="rgba(60,40,20,.10)" stroke-width="5"/>
+            <circle cx="23" cy="23" r="19" fill="none" stroke="#1f6f78" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="99"/>
+            <text x="23" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#2c2420">1</text>
+          </svg>
+          <div>
+            <h3 class="sh-card-h sh-collection-h">Shape Collection</h3>
+            <p class="sh-collection-sub">1 of 6 unlocked</p>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right column -->
+      <aside class="sh-col sh-right">
+        <section class="sh-card sh-build">
+          <h3 class="sh-card-h sh-build-h">Build <span class="sh-count" id="shCount">2 / 6</span></h3>
+          <div class="sh-build-grid">
+            <button class="sh-build-btn" type="button" data-add="single">
+              <kbd>1</kbd>
+              <svg viewBox="0 0 64 40" class="sh-build-ic" aria-hidden="true"><line x1="6" y1="22" x2="34" y2="22" stroke="#9aa7bd" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="22" r="13" fill="url(#gSilver)"/></svg>
+              <span>Single</span>
+            </button>
+            <button class="sh-build-btn" type="button" data-add="double">
+              <kbd>2</kbd>
+              <svg viewBox="0 0 64 40" class="sh-build-ic" aria-hidden="true"><line x1="6" y1="17" x2="34" y2="17" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round"/><line x1="6" y1="27" x2="34" y2="27" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="22" r="13" fill="url(#gSilver)"/></svg>
+              <span>Double</span>
+            </button>
+            <button class="sh-build-btn" type="button" data-add="triple">
+              <kbd>3</kbd>
+              <svg viewBox="0 0 64 40" class="sh-build-ic" aria-hidden="true"><line x1="6" y1="13" x2="34" y2="13" stroke="#9aa7bd" stroke-width="3.4" stroke-linecap="round"/><line x1="6" y1="22" x2="34" y2="22" stroke="#9aa7bd" stroke-width="3.4" stroke-linecap="round"/><line x1="6" y1="31" x2="34" y2="31" stroke="#9aa7bd" stroke-width="3.4" stroke-linecap="round"/><circle cx="42" cy="22" r="13" fill="url(#gSilver)"/></svg>
+              <span>Triple</span>
+            </button>
+            <button class="sh-build-btn" type="button" data-add="lone">
+              <kbd>L</kbd>
+              <svg viewBox="0 0 64 40" class="sh-build-ic" aria-hidden="true"><path d="M32 8c8 10 13 15 13 21a13 13 0 0 1-26 0c0-6 5-11 13-21z" fill="url(#gLone)"/><circle cx="29" cy="28" r="2.4" fill="#ffc928"/><circle cx="36" cy="28" r="2.4" fill="#ffc928"/><defs><radialGradient id="gLone" cx="60%" cy="35%" r="80%"><stop offset="0%" stop-color="#d6e4ff"/><stop offset="100%" stop-color="#7aa2f7"/></radialGradient></defs></svg>
+              <span>Lone pair</span>
+            </button>
+          </div>
+          <div class="sh-slots" id="shSlots" title="Drop here to remove">
+            <span class="sh-slot filled"><span class="sh-slot-bond"></span><button class="sh-slot-x" type="button" aria-label="Remove atom">×</button></span>
+            <span class="sh-slot filled"><span class="sh-slot-bond"></span><button class="sh-slot-x" type="button" aria-label="Remove atom">×</button></span>
+            <span class="sh-slot"></span><span class="sh-slot"></span><span class="sh-slot"></span><span class="sh-slot"></span>
+          </div>
+          <span class="sr-only">Drop here to remove</span>
+          <button class="sh-remove" id="shRemove" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            Remove all
+          </button>
+        </section>
+
+        <section class="sh-card sh-display">
+          <h3 class="sh-card-h">Display</h3>
+          <div class="sh-toggle-row">
+            <span>Lone pairs</span>
+            <label class="sh-switch"><input type="checkbox" checked data-display="lone"><i></i></label>
+          </div>
+          <div class="sh-toggle-row">
+            <span>Bond angles</span>
+            <label class="sh-switch"><input type="checkbox" data-display="angles"><i></i></label>
+          </div>
+          <div class="sh-toggle-row">
+            <span>Electron outline</span>
+            <label class="sh-switch"><input type="checkbox" data-display="outline"><i></i></label>
+          </div>
+          <div class="sh-toggle-row">
+            <span>Polarity arrow</span>
+            <label class="sh-switch"><input type="checkbox" data-display="polarity"><i></i></label>
+          </div>
+        </section>
+      </aside>
+    </div>
+    </section>
+  </main>
+
+  <!-- Floating stage tool rail (tablet / phone) -->
+  <div class="sh-rail" aria-label="Stage tools">
+    <button type="button" aria-label="Adjust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+    <button type="button" aria-label="Edit atoms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button type="button" aria-label="Snapshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+    <button type="button" aria-label="Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <span class="sh-rail-sep"></span>
+    <button type="button" aria-label="Shape collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></button>
+  </div>
+
+  <!-- Desktop bottom tool dock (present in the original DOM; hidden in the captured frame) -->
+  <div class="sh-dock"  aria-hidden="false">
+    <button class="sh-dock-btn" type="button" aria-label="Adjust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+    <button class="sh-dock-btn" type="button" aria-label="Edit atoms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button class="sh-dock-btn" type="button" aria-label="Snapshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+    <button class="sh-dock-btn" type="button" aria-label="Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button>
+    <button class="sh-dock-btn" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <button class="sh-dock-btn wide" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 17h5"/></svg><span>Guided lessons</span></button>
+  </div>
+
+  <div class="sh-toast" role="status">
+    <span class="sh-toast-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+    <span><b>New shape unlocked!</b> Linear · AX<sub>2</sub></span>
+  </div>
+
+  <script type="module" src="/js/shape.js"></script>
+</body>
+</html>

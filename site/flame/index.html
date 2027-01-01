@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flame Studio · Atomica</title><link rel="stylesheet" href="/css/base.css"><link rel="icon" href="/atom.svg">
+<style>
+body{background:radial-gradient(ellipse at bottom,#251b32,#0b0b17 65%);color:#fff;min-height:100svh;padding:14px;display:flex;flex-direction:column}
+header,nav,section{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+header{justify-content:space-between;background:#ffffff0e;border:1px solid #fff1;padding:10px 16px;border-radius:26px;gap:16px}
+button,a{font-size:14px;display:inline-flex;padding:10px 15px;border-radius:25px;background:#ffffff12}button:hover,button.active{background:#fffc;color:#171527}
+main{display:grid;align-content:center;flex:1;gap:24px;text-align:center}
+canvas{width:min(100%,1100px);height:min(50vh,510px);margin:auto;cursor:grab;touch-action:none}
+p{color:#c0bed3;line-height:1.6}small{font-size:10px;color:#ce9eec}h1{font-size:clamp(22px,3vw,36px)}
+@media(max-width:650px){button,a{font-size:12px;padding:8px}header{justify-content:center;gap:8px}nav{gap:4px}}
+</style></head><body>
+<header><a href="/">‹ Atomica</a><b>Flame Studio <small>Beta</small></b><nav><button>Rainbow</button><button>Flame test</button><button>Identify</button><button>Learn</button></nav><button id="reset">Reset view</button></header>
+<main><h1>Rainbow</h1><canvas aria-label="Flame colors"></canvas><section></section><p role="status"></p></main>
+<script type="module" src="/js/flame.js"></script></body></html>

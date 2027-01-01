@@ -1,0 +1,39 @@
+import { build } from 'vite';
+import { mkdir, copyFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { atoms } from './site/data/chemistry.js';
+import { article } from './tools/articles.mjs';
+import { illustrate } from './tools/phones.mjs';
+
+const routes = ['', 'app/', 'elements/', 'privacy/', 'shape/', 'flame/'];
+await build({
+  configFile: false,
+  root: resolve('site'),
+  publicDir: false,
+  plugins: [
+    {
+      name: 'phone-drawings',
+      resolveId(id) {
+        if (id.startsWith('/illustrations/')) return { id, external: true };
+      },
+    },
+  ],
+  build: {
+    outDir: resolve('dist'),
+    emptyOutDir: true,
+    assetsInlineLimit: 0,
+    rolldownOptions: { input: routes.map((path) => resolve('site', path + 'index.html')) },
+  },
+});
+await illustrate();
+await copyFile('site/css/element.css', 'dist/element.css');
+await copyFile('site/atom.svg', 'dist/atom.svg');
+for (const e of atoms) {
+  const path = 'elements/' + e.slug + '/';
+  routes.push(path);
+  await mkdir('dist/' + path, { recursive: true });
+  await writeFile('dist/' + path + 'index.html', article(e));
+}
+for (const route of routes.slice(1))
+  await copyFile('dist/' + route + 'index.html', 'dist/' + route.slice(0, -1) + '.html');
+console.log('Built', routes.length, 'pages and clean URL aliases.');
