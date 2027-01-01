@@ -1,18 +1,11 @@
 import { sampleField } from './density-model.js';
+import { elementPalette, shellPaletteFor, displayNucleusRadiusPm } from './element-theme.js';
 
 export const shellColors = ['#fbe946', '#64eac8', '#69adef', '#fd8dbf', '#ee9d58', '#b3ed69', '#ac9af3'];
-const palette = [
-  '#f5ffd6',
-  '#fffdb5',
-  '#ecff43',
-  '#fff008',
-  '#eaba02',
-  '#95ea06',
-  '#24c999',
-  '#00a7bc',
-  '#2261c2',
-  '#f63b91',
-  '#f87611',
+// Fallback (no element) keeps the previous heat palette.
+const fallbackPalette = [
+  '#f5ffd6', '#fffdb5', '#ecff43', '#fff008', '#eaba02', '#95ea06',
+  '#24c999', '#00a7bc', '#2261c2', '#f63b91', '#f87611',
 ];
 
 // Coordinates are in picometres. Only the camera and the decorative streaks
@@ -29,7 +22,8 @@ export function densityScene(canvas, prefs) {
     tilt = 0.31,
     zoom = 1,
     pointer = null,
-    shape = null;
+    shape = null,
+    nucleusInfo = null; // {protons, neutrons, symbol} — drawn at the center
   function invalidate() {
     if (frame == null && !disposed) frame = requestAnimationFrame(draw);
   }
@@ -45,16 +39,27 @@ export function densityScene(canvas, prefs) {
   observer.observe(canvas);
   resize();
 
-  function setField(levels, nextMode, orbital) {
+  function setField(levels, nextMode, orbital, element = null) {
     mode = nextMode;
     shape = orbital;
+    if (element) {
+      nucleusInfo = {
+        protons: element.n || 0,
+        neutrons: Math.max(0, (element.isotope || element.n || 1) - (element.n || 0)),
+        symbol: element.s || '',
+      };
+    }
     field = sampleField(levels, orbital, width < 430 ? 15600 : 32000);
     colors =
       mode === 'shells'
-        ? shellColors
+        ? element
+          ? shellPaletteFor(element)
+          : shellColors
         : mode === 'orbitals'
           ? ['#80fff7', '#42ccfb', '#e77eff', '#ffb3e4']
-          : palette;
+          : element
+            ? elementPalette(element)
+            : fallbackPalette;
     batches = colors.map(() => []);
     const { points, extent } = field;
     for (let i = 0; i < points.length; i += 6) {
@@ -64,8 +69,8 @@ export function densityScene(canvas, prefs) {
       else {
         const fraction = points[i + 3] / extent;
         const jitter = Math.random();
-        color = Math.max(0, Math.min(8, Math.floor(fraction * 5.4 + jitter * 3.9 - 1.26)));
-        if (jitter < 0.115) color = Math.random() < 0.54 ? 9 : 10;
+        // Inner (denser) samples get the bright end of the element palette.
+        color = Math.max(0, Math.min(colors.length - 1, Math.floor((1 - fraction) * 3.2 + jitter * 1.6)));
       }
       batches[color].push(i);
     }
@@ -106,22 +111,66 @@ export function densityScene(canvas, prefs) {
         ctx.fillRect(x - r / 2, y - r / 2, r, r);
       }
     }
-    // Curved light accents are tied to sampled positions. They are optional,
-    // and deliberately kept separate from the probability samples.
-    if (trails && points.length) {
-      const light = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.7);
-      for (const [t, c] of [
-        [0, '#ffffff'],
-        [0.19, '#fffcbd'],
-        [0.39, '#f9f506'],
-        [0.59, '#aaf609'],
-        [0.83, '#03c8ad'],
-        [1, '#007da3'],
-      ]) {
-        light.addColorStop(t, c);
+
+    // Nucleus drawn OVER the cloud so the center is always readable:
+    // red protons and gray-blue neutrons inside a soft glow, radius by
+    // A^(1/3) (exaggerated scale, see element-theme.js). For light nuclei
+    // individual nucleons are shown; for heavy ones a shaded core with a
+    // proton/neutron speckle reads better than hundreds of tiny balls.
+    if (nucleusInfo && nucleusInfo.protons > 0) {
+      const rn = displayNucleusRadiusPm(nucleusInfo.protons, nucleusInfo.neutrons, extent) * scale;
+      if (rn > 2) {
+        ctx.globalAlpha = 1;
+        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, rn * 2.2);
+        glow.addColorStop(0, 'rgba(255,110,80,0.28)');
+        glow.addColorStop(1, 'rgba(255,110,80,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, rn * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        const total = nucleusInfo.protons + nucleusInfo.neutrons;
+        const core = ctx.createRadialGradient(-rn * 0.3, -rn * 0.35, rn * 0.1, 0, 0, rn);
+        core.addColorStop(0, '#ffc4bb');
+        core.addColorStop(0.5, '#d64541');
+        core.addColorStop(1, '#7c8aa0');
+        ctx.fillStyle = core;
+        ctx.beginPath();
+        ctx.arc(0, 0, rn, 0, Math.PI * 2);
+        ctx.fill();
+        // Proton (red) / neutron (gray) speckle, deterministic per element.
+        const seed = nucleusInfo.protons * 31 + nucleusInfo.neutrons * 17 + 7;
+        let s = seed;
+        const rnd = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+        const speck = Math.min(140, Math.max(10, total * 2));
+        for (let i = 0; i < speck; i++) {
+          const a = rnd() * Math.PI * 2;
+          const rr = rn * Math.sqrt(rnd()) * 0.82;
+          const isProton = rnd() < nucleusInfo.protons / total;
+          ctx.fillStyle = isProton ? 'rgba(255,90,80,0.85)' : 'rgba(180,195,215,0.85)';
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr, Math.max(1, rn * 0.09), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, rn, 0, Math.PI * 2);
+        ctx.stroke();
+        if (rn > 20) {
+          ctx.fillStyle = '#fff';
+          ctx.font = `bold ${Math.max(9, Math.round(rn * 0.5))}px Arial`;
+          ctx.textAlign = 'center';
+          ctx.fillText(nucleusInfo.symbol, 0, rn * 0.18);
+        }
       }
-      ctx.strokeStyle = light;
-      const count = width < 430 ? 530 : 980;
+    }
+
+    // Curved light accents are tied to sampled positions. They are optional
+    // and deliberately subtle: short, sparse and in the element's own hue so
+    // they never turn the cloud into a generic yellow/green tangle.
+    if (trails && points.length) {
+      ctx.strokeStyle = colors[2] || colors[0];
+      const count = width < 430 ? 90 : 170;
       for (let j = 0; j < count; j++) {
         const i = 6 * Math.floor(((j * 0.61803398875) % 1) * (points.length / 6));
         const x = (ca * points[i] + sa * points[i + 2]) * scale;
@@ -130,9 +179,9 @@ export function densityScene(canvas, prefs) {
         if (length < size * 0.035 || length > size * 0.99) continue;
         const wave = Math.sin(2.2 * time + 3.8 * j);
         const bend = 0.31 * wave + 0.14 * Math.cos(1.76 * j + time * 1.7);
-        const end = 1.47 + 0.59 * Math.sin(5.1 * j + time);
-        ctx.globalAlpha = 0.18 + (0.42 * (j % 7)) / 6;
-        ctx.lineWidth = (j % 5 ? 0.9 : 1.4) * Math.min(1, size / 420);
+        const end = 1.16 + 0.1 * Math.sin(5.1 * j + time);
+        ctx.globalAlpha = 0.1 + (0.16 * (j % 7)) / 6;
+        ctx.lineWidth = 0.8 * Math.min(1, size / 420);
         ctx.beginPath();
         ctx.moveTo(x * 0.66 - y * bend * 0.29, y * 0.66 + x * bend * 0.29);
         ctx.bezierCurveTo(

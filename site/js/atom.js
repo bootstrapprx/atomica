@@ -1,5 +1,6 @@
 import { Vector3, Quaternion, Euler } from 'three';
 import { sphere } from './scene.js';
+import { ELEMENT_COLORS, CATEGORY_COLORS } from './element-theme.js';
 export const orbitals = [
   's',
   'px',
@@ -102,6 +103,12 @@ export function packNucleus(protons, neutrons) {
 export const NUCLEON_COLORS = { p: '#d64541', n: '#8d99ae' };
 export const SPIN_COLORS = ['#337cda', '#7fb2e8'];
 
+// Element color used by the Structure view: symbol override first, then the
+// periodic-table category, so rings/electrons change with the element.
+export function elementHue(symbol, category) {
+  return ELEMENT_COLORS[symbol] || CATEGORY_COLORS[category] || '#7fb2e8';
+}
+
 export function atomScene(canvas, shells, symbol, opts = {}) {
   const ctx = canvas.getContext('2d'),
     size = 330,
@@ -110,6 +117,8 @@ export function atomScene(canvas, shells, symbol, opts = {}) {
   ctx.scale(ratio, ratio);
   const protons = opts.protons ?? 0;
   const neutrons = opts.neutrons ?? 0;
+  const hue = elementHue(symbol, opts.category);
+  const hueSoft = hue + '8a';
   let nucleus = packNucleus(protons, neutrons);
   let playing = opts.playing ?? true,
     flat = false,
@@ -210,7 +219,7 @@ export function atomScene(canvas, shells, symbol, opts = {}) {
             const p = point((j * Math.PI) / 64);
             ctx.lineTo(p.x, p.y);
           }
-          ctx.strokeStyle = tempFactor > 0.05 ? '#c0564a8a' : '#7289a38a';
+          ctx.strokeStyle = tempFactor > 0.05 ? '#c0564a8a' : hueSoft;
           ctx.lineWidth = 1.2 / zoom;
           ctx.stroke();
         }
@@ -229,10 +238,10 @@ export function atomScene(canvas, shells, symbol, opts = {}) {
           drawables.push({ kind: 'nucleon', index, p, r: nucleus.nucleonRadius, color: NUCLEON_COLORS[n.kind], sign: n.kind === 'p' ? '+' : '0' });
         }
       } else {
-        drawables.push({ kind: 'core', p: new Vector3(), r: 29, color: 'teal', sign: symbol });
+        drawables.push({ kind: 'core', p: new Vector3(), r: 29, color: hue, sign: symbol });
       }
       for (const e of points)
-        drawables.push({ kind: 'electron', p: e.p, shell: e.shell, spin: e.spin, phase: e.phase, r: (points.length > 30 ? 4.2 : 6.2) * (1 + e.p.z * 0.0015), color: SPIN_COLORS[e.spin] });
+        drawables.push({ kind: 'electron', p: e.p, shell: e.shell, spin: e.spin, phase: e.phase, r: (points.length > 30 ? 4.2 : 6.2) * (1 + e.p.z * 0.0015), color: e.spin ? hue : '#ffffff' });
       drawables.sort((a, b) => a.p.z - b.p.z);
       for (const d of drawables) {
         const focused = focus && focus.kind === d.kind && focus.index === d.index;

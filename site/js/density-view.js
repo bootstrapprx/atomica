@@ -114,7 +114,9 @@ export function mountDensity(dialog, { e, q, pt, mass, playing, speed, exit, dis
     shell = 0;
   let selected = levels.at(-1);
   let orbital = selected?.l ** 2;
-  const trailState = { density: true, orbitals: false, shells: false };
+  // Light trails are off by default: they used to bury the cloud under a
+  // generic yellow/green tangle. The button still enables them on demand.
+  const trailState = { density: false, orbitals: false, shells: false };
   const noElectrons = tr('No electron density for this ion.', 'Este íon não tem densidade eletrônica.');
 
   function motion() {
@@ -130,7 +132,7 @@ export function mountDensity(dialog, { e, q, pt, mass, playing, speed, exit, dis
   function update() {
     const isOrbital = mode === 'orbitals';
     const visible = !total ? [] : isOrbital ? [selected] : levels.filter((l) => !shell || shell === l.n);
-    const peak = scene.setField(visible, mode, isOrbital ? orbital : null);
+    const peak = scene.setField(visible, mode, isOrbital ? orbital : null, e);
     updateTrails();
     $('.cloud-radius').textContent = peak ? `r = ${Math.round(peak)} pm` : '';
     canvas.ariaLabel =
