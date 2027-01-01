@@ -1,4 +1,5 @@
 import { atoms, properties, measurements } from '../site/data/chemistry.js';
+import { atlasRows } from '../site/data/atlas.js';
 export function article(e) {
   const neighbor = (i, next) =>
     atoms[i]
@@ -6,6 +7,10 @@ export function article(e) {
       : '';
   const rows = (pt) =>
     [...properties(e, pt), ...measurements(e, pt)]
+      .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
+      .join('');
+  const atlas = (pt) =>
+    atlasRows(e, pt)
       .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
       .join('');
   return `<!doctype html>
@@ -27,6 +32,8 @@ if(!query.has('page') && innerWidth>=768 && !/iPhone|iPod|Android.*Mobile/i.test
 <a class="cta" href="/?element=${e.s}"><span lang="en">Open ${e.name} in the interactive periodic table</span><span lang="pt-BR">Abrir na tabela periódica interativa</span></a>
 <section><h2><span lang="en">Key facts</span><span lang="pt-BR">Propriedades</span></h2>
 <table class="facts"><tbody lang="en">${rows(false)}</tbody><tbody lang="pt-BR">${rows(true)}</tbody></table></section>
+<section><h2><span lang="en">Atlas</span><span lang="pt-BR">Atlas do elemento</span></h2>
+<table class="facts"><tbody lang="en">${atlas(false)}</tbody><tbody lang="pt-BR">${atlas(true)}</tbody></table></section>
 ${e.n > 92 ? '<small>* <span lang="en">Model estimate</span><span lang="pt-BR">Estimativa do modelo</span></small>' : ''}
 <nav class="neighbours"><span>${neighbor(e.n - 2, false)}</span><span>${neighbor(e.n, true)}</span></nav>
 <footer class="el-footer"><span>© 2026 Atomica</span><span><a href="/">Interactive periodic table</a> · <a href="/elements/">All elements</a> · <a href="/app">iPhone app</a></span></footer>
