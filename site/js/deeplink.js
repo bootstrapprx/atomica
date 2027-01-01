@@ -1,6 +1,7 @@
-import { atoms, properties, measurements, chargeText, ionShells, details } from '../data/chemistry.js';
+import { atoms, properties, measurements, chargeText, ionShells, ionSubshells, details, ionizationEV, meltingBoiling } from '../data/chemistry.js';
 import { atomScene, orbitals } from './atom.js';
 import { mountDensity } from './density-view.js';
+import { thermalConfig, phaseAt, PHASE_LABELS, tempLabel, SAHA_DENSITY } from './thermal.js';
 import '../css/density.css';
 export function inspect(e, q, pt, prefs, open, close, showDensity = false) {
   const tr = (en, br) => (pt ? br : en);
@@ -25,11 +26,13 @@ export function inspect(e, q, pt, prefs, open, close, showDensity = false) {
  <button type="button" class="dl-density-open" data-density>
  <span aria-hidden="true"></span>${tr('Electron density', 'Densidade eletrônica')}<b aria-hidden="true">↗</b></button>
  <canvas class="atom" role="img" aria-label="${name} · ${shells.join(', ')}"></canvas>
- <div class="atom-tools"><button data-motion></button><button data-dim>2D</button><button data-rings>${tr('Orbits', 'Órbitas')}</button></div></div>
+ <div class="atom-tools"><button data-motion></button><button data-dim>2D</button><button data-rings>${tr('Orbits', 'Órbitas')}</button><button data-nucleus aria-pressed="true">${tr('Nucleus', 'Núcleo')}</button><button data-zoomin aria-label="${tr('Zoom in', 'Ampliar')}">＋</button><button data-zoomout aria-label="${tr('Zoom out', 'Reduzir')}">－</button><button data-resetview>${tr('Reset', 'Restaurar')}</button></div>
+ <div class="atom-temp"><label>${tr('Temperature', 'Temperatura')} <output data-tempout>298 K</output></label><input type="range" data-temp min="0" max="1000" value="0" aria-label="${tr('Temperature', 'Temperatura')}"><div class="atom-temp-meta" data-tempmeta></div></div>
+ <p class="atom-focus-note" data-focusnote role="status"></p></div>
  <select aria-label="Orbital"><option value="-1">${tr('Structure', 'Estrutura')}</option><option value="density">${tr('Electron density', 'Densidade eletrônica')}</option>${orbitals.map((n, i) => `<option value="${i}">Orbital · ${n}</option>`).join('')}</select>
  <div class="dl-particles">${[tr('Protons', 'Prótons'), tr('Neutrons', 'Nêutrons'), tr('Electrons', 'Elétrons')].map((t, i) => `<div class="dl-particle"><b>${[e.n, e.isotope - e.n, e.n - q][i]}</b><span>${t}</span></div>`).join('')}</div>
  <div class="dl-tags">${charges.map((c) => `<button class="dl-tag ${c === q ? 'chosen' : ''}" data-charge="${c}">${e.s}${chargeText(c)}</button>`).join('')}</div>
- <div class="dl-chips">${shells.map((x, i) => `<span class="dl-chip">${'KLMNOPQ'[i]} · ${x}</span>`).join('')}</div>
+ <div class="dl-chips">${shells.map((x, i) => `<button type="button" class="dl-chip" data-shell="${i}" title="${tr('Focus shell', 'Focar camada')} ${'KLMNOPQ'[i]}">${'KLMNOPQ'[i]} · ${x}</button>`).join('')}</div>
  </div><div class="dl-main">
  <div class="dl-grid">${detail(tr('Identity', 'Identidade'), facts.slice(0, 8))}${detail(tr('Neutral atom', 'Átomo neutro'), facts.slice(8))}</div>
  <section class="dl-card"><h3>${tr('Isotope', 'Isótopo')}</h3><div class="dl-tags">${masses.map((n) => `<button class="dl-tag ${e.isotope === n ? 'chosen' : ''}" data-mass="${n}">${e.s}-${n}</button>`).join('')}</div></section>
@@ -40,7 +43,38 @@ export function inspect(e, q, pt, prefs, open, close, showDensity = false) {
   document.body.append(dialog);
   dialog.showModal();
   const $ = (s) => dialog.querySelector(s);
-  const model = atomScene($('canvas'), shells, e.s, prefs);
+  const model = atomScene($('canvas'), shells, e.s, { ...prefs, protons: e.n, neutrons: e.isotope - e.n });
+  const tempState = { tempK: 298 };
+  const updateTempUI = () => {
+    const ie = ionizationEV(e);
+    const [tm, tb] = meltingBoiling(e);
+    const t = thermalConfig(e, q, tempState.tempK, ie);
+    const phase = phaseAt(tempState.tempK, tm, tb, t.ionized);
+    $('[data-tempout]').textContent = tempLabel(tempState.tempK);
+    $('[data-tempmeta]').innerHTML =
+      `${t.config}<br>` +
+      `${PHASE_LABELS[phase][+pt]} · ${tr('ionised', 'ionizado')} ${(t.ionized * 100).toFixed(t.ionized < 0.01 ? 2 : 1)}% · ${tr('excited', 'excitado')} ${(t.excited * 100).toFixed(1)}%` +
+      (t.species !== q ? `<br>${tr('Dominant species now', 'Espécie dominante agora')}: ${e.s}${chargeText(t.species)}` : '') +
+      `<br><small>${tr(`Saha estimate at nₑ = ${(SAHA_DENSITY / 1e24).toExponential(0)}×10²⁴ m⁻³; excited electrons keep the count.`, 'Estimativa de Saha com nₑ = 10²⁴ m⁻³; elétrons excitados mantêm a contagem.')}</small>`;
+    model.state.tempFactor = Math.min(1, tempState.tempK / 30000);
+    if (t.species !== q) model.setShells(ionShells(e, t.species));
+  };
+  const tempToK = (v) => Math.round(298 * Math.pow(200, v / 1000)); // 298 K .. ~59,600 K, log slider
+  $('[data-temp]').oninput = (ev) => { tempState.tempK = tempToK(+ev.target.value); updateTempUI(); };
+  updateTempUI();
+  $('[data-nucleus]').onclick = (ev) => {
+    model.state.nucleus = !model.state.nucleus;
+    ev.target.setAttribute('aria-pressed', model.state.nucleus);
+  };
+  $('[data-zoomin]').onclick = () => model.zoomBy(1.35);
+  $('[data-zoomout]').onclick = () => model.zoomBy(1 / 1.35);
+  $('[data-resetview]').onclick = () => { model.resetView(); $('[data-focusnote]').textContent = ''; };
+  dialog.querySelectorAll('[data-shell]').forEach((chip) => {
+    chip.onclick = () => {
+      model.focusShell(+chip.dataset.shell);
+      $('[data-focusnote]').textContent = `${tr('Shell', 'Camada')} ${'KLMNOPQ'[+chip.dataset.shell]} · ${shells[+chip.dataset.shell]} ${tr('electrons — scroll to zoom, drag to pan, double-click to reset.', 'elétrons — role para ampliar, arraste para mover, duplo clique para restaurar.')}`;
+    };
+  });
   let density, resume;
   const finish = () => {
     density?.destroy();
@@ -143,6 +177,7 @@ export function inspect(e, q, pt, prefs, open, close, showDensity = false) {
     if (mass) {
       $('.dl-mass').textContent = mass;
       $('.dl-particle:nth-child(2) b').textContent = mass - e.n;
+      model.setNucleus(e.n, mass - e.n);
       dialog.querySelectorAll('[data-mass]').forEach((el) => el.classList.toggle('chosen', el === ev.target));
     }
   };

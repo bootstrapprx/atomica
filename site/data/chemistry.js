@@ -130,6 +130,9 @@ export const atoms = ELEMENTS.map((item, i) => {
   };
 });
 export const bySymbol = (sym) => atoms.find((a) => a.s.toLowerCase() === sym?.toLowerCase());
+export { physical };
+export const ionizationEV = (e) => physical[e.s]?.[2] ?? null;
+export const meltingBoiling = (e) => [physical[e.s]?.[6] ?? null, physical[e.s]?.[7] ?? null];
 for (const e of atoms) {
   const config = configurations[e.n - 1],
     core = config.match(/\[(\w+)\]/);

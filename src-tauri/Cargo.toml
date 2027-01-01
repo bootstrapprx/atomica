@@ -1,0 +1,15 @@
+[package]
+name = "atomica"
+version = "1.0.0"
+description = "Interactive periodic table and molecular geometry studio"
+authors = ["bootstrapprx"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+lto = true

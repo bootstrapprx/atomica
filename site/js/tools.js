@@ -1,6 +1,9 @@
 import { atomScene, orbitals } from './atom.js';
 import { balance, molarMass, reactions } from './calculate.js';
-import { lower } from '../data/chemistry.js';
+import { lower, upper } from '../data/chemistry.js';
+import { mountMolBuilder, valenceOf } from './molbuilder.js';
+import { mountProtein } from './protein-view.js';
+import { analyzeProtein, AMINO_ACIDS, STRUCTURE_INFO } from './protein.js';
 export function toolsPage(root, tr) {
   const names = tr(
     [
@@ -11,6 +14,8 @@ export function toolsPage(root, tr) {
       'SPDF Orbital Atlas',
       'Molecular Shapes',
       'Flame Studio',
+      'Molecule Builder',
+      'Protein Studio',
     ],
     [
       'Balancear equações',
@@ -20,13 +25,15 @@ export function toolsPage(root, tr) {
       'Atlas de orbitais SPDF',
       'Geometria molecular',
       'Teste de chama',
+      'Combinador de moléculas',
+      'Desenhista de proteínas',
     ],
   );
-  const icon = ['⇌', 'Σ', 'Na⁺', '⚗', '✺', '⚛', '♨'];
+  const icon = ['⇌', 'Σ', 'Na⁺', '⚗', '✺', '⚛', '♨', '⬡', '🧬'];
   root.innerHTML = `<section class="workspace"><h2>${tr('Chemistry Tools', 'Ferramentas de química')}</h2><div class="tool-cards">${names
     .map((title, i) => {
-      const tag = i >= 5 ? 'a' : 'button';
-      return `<${tag} class="paper" ${i >= 5 ? 'href="/' + (i === 5 ? 'shape' : 'flame') + '/"' : 'data-tool="' + i + '"'}><span>${icon[i]}</span><h3>${title}</h3></${tag}>`;
+      const tag = i === 5 || i === 6 ? 'a' : 'button';
+      return `<${tag} class="paper" ${tag === 'a' ? 'href="/' + (i === 5 ? 'shape' : 'flame') + '/"' : 'data-tool="' + i + '"'}><span>${icon[i]}</span><h3>${title}</h3></${tag}>`;
     })
     .join('')}</div></section>`;
   root.querySelectorAll('[data-tool]').forEach((btn) => (btn.onclick = () => show(+btn.dataset.tool)));
@@ -138,6 +145,48 @@ export function toolsPage(root, tr) {
       }
       draw(0);
       stop = () => cancelAnimationFrame(frame);
+    } else if (i === 7) {
+      const palette = ['H', 'C', 'N', 'O', 'F', 'Cl', 'S', 'P', 'B', 'Br', 'Si', 'Na'];
+      box.innerHTML = `<p>${tr('Tap an atom to select it, add atoms from the palette, then bond the selected atom. Drag to rotate.', 'Toque num átomo para selecioná-lo, adicione pela paleta e ligue o átomo selecionado. Arraste para girar.')}</p>
+      <div class="mol-palette">${palette.map((s) => `<button data-add="${s}">${s}</button>`).join('')}</div>
+      <canvas class="atom" aria-label="${tr('Molecule builder canvas', 'Tela do combinador de moléculas')}"></canvas>
+      <div class="mol-actions"><button data-order="1">${tr('Single', 'Simples')}</button><button data-order="2">${tr('Double', 'Dupla')}</button><button data-order="3">${tr('Triple', 'Tripla')}</button><button data-remove>${tr('Remove selected', 'Remover selecionado')}</button><button data-clear>${tr('Clear', 'Limpar')}</button></div>
+      <p class="mol-status" role="status"></p>`;
+      const builder = mountMolBuilder(box.querySelector('canvas'), ({ atoms, formula, mass, used }) => {
+        box.querySelector('.mol-status').innerHTML =
+          `<b>${lower(formula)}</b> · ${mass.toFixed(2)} g/mol · ${atoms.length} ${tr('atoms', 'átomos')}<br>` +
+          atoms.map((s, idx) => `${s}${idx === builder.selected ? ' ●' : ''} (${used[idx]}/${valenceOf(s)})`).join(' · ') +
+          `<br><small>${tr('Bond order vs typical valence — radicals/ions can differ.', 'Ordem de ligação vs valência típica — radicais/íons podem diferir.')}</small>`;
+      });
+      box.querySelectorAll('[data-add]').forEach((b) => (b.onclick = () => builder.addAtom(b.dataset.add)));
+      box.querySelectorAll('[data-order]').forEach((b) => (b.onclick = () => {
+        const sel = builder.selected;
+        const target = builder.atoms.findIndex((_, idx) => idx !== sel);
+        if (target >= 0) builder.bondSelectedTo(target, +b.dataset.order);
+      }));
+      box.querySelector('[data-remove]').onclick = () => builder.removeSelected();
+      box.querySelector('[data-clear]').onclick = () => builder.clear();
+      stop = () => builder.destroy();
+    } else if (i === 8) {
+      box.innerHTML = `<p>${tr('Paste an amino-acid sequence (one-letter codes). The ribbon colours helices, strands and coils; the curve below is hydrophobicity.', 'Cole uma sequência de aminoácidos (códigos de uma letra). A fita colore hélices, folhas e alças; a curva abaixo é a hidrofobicidade.')}</p>
+      <label>${tr('Sequence', 'Sequência')}<textarea class="prot-seq" aria-label="${tr('Amino acid sequence', 'Sequência de aminoácidos')}">MKTVRILLALAVAAALPAMA</textarea></label>
+      <div class="prot-actions"><button data-example="insulin">${tr('Insulin (excerpt)', 'Insulina (trecho)')}</button><button data-example="lysozyme">${tr('Lysozyme (excerpt)', 'Lisozima (trecho)')}</button></div>
+      <canvas class="protein-canvas" aria-label="${tr('Protein ribbon sketch', 'Esboço da fita da proteína')}"></canvas>
+      <div class="prot-legend">${Object.values(STRUCTURE_INFO).map(([en, br, color]) => `<span><i style="background:${color}"></i>${tr(en, br)}</span>`).join('')}</div>
+      <p class="prot-status" role="status"></p>`;
+      const view = mountProtein(box.querySelector('canvas'), box.querySelector('.prot-seq').value);
+      const renderStatus = (d) => {
+        const comp = Object.entries(d.composition).sort((a, b) => b[1] - a[1]).slice(0, 8)
+          .map(([c, n]) => `${c} ${n}`).join(' · ');
+        box.querySelector('.prot-status').innerHTML =
+          `<b>${d.length}</b> ${tr('residues', 'resíduos')} · <b>${d.weight.toFixed(1)} Da</b> · ${tr('charge at pH 7', 'carga em pH 7')} <b>${d.charge >= 0 ? '+' : ''}${d.charge.toFixed(1)}</b> · ${tr('hydrophobic', 'hidrofóbicos')} <b>${(d.hydrophobicFraction * 100).toFixed(0)}%</b><br><small>${comp}</small>`;
+      };
+      renderStatus(view.data);
+      box.querySelector('.prot-seq').oninput = (ev) => renderStatus(view.setSequence(ev.target.value));
+      box.querySelector('[data-example="insulin"]').onclick = () => { const s = 'GIVEQCCTSICSLYQLENYCN'; box.querySelector('.prot-seq').value = s; renderStatus(view.setSequence(s)); };
+      box.querySelector('[data-example="lysozyme"]').onclick = () => { const s = 'KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL'; box.querySelector('.prot-seq').value = s; renderStatus(view.setSequence(s)); };
+      stop = () => view.destroy();
+      void AMINO_ACIDS; void upper;
     } else {
       box.innerHTML = `<select aria-label="Orbitals">${orbitals.map((x, j) => `<option value="${j}">${x}</option>`).join('')}</select><canvas class="atom"></canvas><button class="action">Ⅱ / ▶</button>`;
       const scene = atomScene(box.querySelector('canvas'), [], '');
