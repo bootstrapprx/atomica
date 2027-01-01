@@ -43,7 +43,7 @@ export function inspect(e, q, pt, prefs, open, close, showDensity = false) {
   document.body.append(dialog);
   dialog.showModal();
   const $ = (s) => dialog.querySelector(s);
-  const model = atomScene($('canvas'), shells, e.s, { ...prefs, protons: e.n, neutrons: e.isotope - e.n });
+  const model = atomScene($('canvas'), shells, e.s, { ...prefs, protons: e.n, neutrons: e.isotope - e.n, category: e.cat });
   const tempState = { tempK: 298 };
   const updateTempUI = () => {
     const ie = ionizationEV(e);
