@@ -1,0 +1,93 @@
+# Atomica tasks — run with go-task: https://taskfile.dev
+#   task            list tasks
+#   task build      build the static site into dist/
+#   task appimage   build a native Tauri AppImage into src-tauri/target/release/bundle/appimage/
+#   task app        run the desktop app in dev mode (native window)
+#   task serve      preview dist/ at http://127.0.0.1:8000
+#   task test       unit tests
+#   task clean      remove build artifacts
+#
+# Native desktop app: Tauri 2 (Rust + system WebKitGTK on Linux). The site
+# build in dist/ is embedded into the binary — no local server, no browser
+# window, no Node needed at runtime.
+# Linux build prerequisites (Debian/Ubuntu):
+#   sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \
+#                    libayatana-appindicator3-dev libsoup-3.0-dev
+# Fedora: sudo dnf install webkit2gtk4.1-devel gtk3-devel librsvg2-devel \
+#                    libsoup3-devel openssl-devel
+version: '3'
+
+vars:
+  VERSION:
+    sh: node --input-type=commonjs -e "console.log(JSON.parse(require('fs').readFileSync('package.json','utf8')).version)"
+  ARCH:
+    sh: uname -m
+  BUNDLE: src-tauri/target/release/bundle/appimage
+
+env:
+  CGO_ENABLED: '0'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  setup:
+    desc: Install npm dependencies (npm ci)
+    preconditions:
+      - sh: command -v node >/dev/null 2>&1
+        msg: "Node.js 20.19+ is required"
+    cmds:
+      - npm ci
+
+  build:
+    desc: Build the static site into dist/
+    deps: [setup]
+    sources: [site/**, tools/**, build.mjs, package.json]
+    generates: [dist/index.html]
+    cmds:
+      - npm run build
+
+  serve:
+    desc: Preview dist/ at http://127.0.0.1:8000
+    deps: [build]
+    cmds:
+      - python3 -m http.server 8000 --directory dist
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - node --test tests/*.test.js
+
+  clean:
+    desc: Remove dist/, Rust build artifacts and built AppImages
+    cmds:
+      - rm -rf dist src-tauri/target
+
+  app:
+    desc: Run the native desktop app in dev mode
+    deps: [build]
+    preconditions:
+      - sh: command -v cargo >/dev/null 2>&1
+        msg: "Rust/cargo is required (see https://rustup.rs)"
+      - sh: pkg-config --exists webkit2gtk-4.1
+        msg: "WebKitGTK 4.1 dev libraries are required (see header comments)"
+    cmds:
+      - cargo tauri dev
+
+  appimage:
+    desc: Build the native Tauri AppImage for this machine's architecture
+    deps: [build]
+    preconditions:
+      - sh: command -v cargo >/dev/null 2>&1
+        msg: "Rust/cargo is required (see https://rustup.rs)"
+      - sh: pkg-config --exists webkit2gtk-4.1
+        msg: "WebKitGTK 4.1 dev libraries are required (see header comments)"
+    cmds:
+      - cargo tauri build --bundles appimage
+      - |
+        f=$(ls {{.BUNDLE}}/*.AppImage | head -1)
+        cp "$f" "dist-appimage/Atomica-{{.VERSION}}-{{.ARCH}}.AppImage"
+        chmod +x "dist-appimage/Atomica-{{.VERSION}}-{{.ARCH}}.AppImage"
+        echo "Built dist-appimage/Atomica-{{.VERSION}}-{{.ARCH}}.AppImage"

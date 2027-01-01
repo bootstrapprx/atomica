@@ -55,3 +55,18 @@ The language picker and main menu cover 40 choices. Most detailed content is Eng
 
 All data used by the UI is local. The build does not fetch these references.
 # atomica
+
+## AppImage (Linux) — app nativo
+
+AppImage **nativo** (Tauri 2: Rust + WebKitGTK do sistema), não um servidor local: o `dist/` compilado é embutido no binário e abre numa janela própria do Atomica, sem navegador e sem precisar de Node em tempo de execução.
+
+Pré-requisitos de build: Node.js 20.19+, Rust (`cargo tauri`) e as bibliotecas de desenvolvimento do WebKitGTK 4.1 / GTK3 (no Fedora: `sudo dnf install webkit2gtk4.1-devel gtk3-devel librsvg2-devel libsoup3-devel openssl-devel`; no Debian/Ubuntu, ver o cabeçalho do `Taskfile.yml`). Instale o `go-task` para usar os atalhos — ou rode os comandos manualmente.
+
+```sh
+task appimage   # gera dist-appimage/Atomica-<versão>-<arch>.AppImage para a arquitetura da máquina
+./dist-appimage/Atomica-*.AppImage
+# sem go-task:
+cargo tauri build --bundles appimage
+```
+
+Outras tarefas: `task build`, `task app` (dev), `task serve`, `task test`, `task clean`, `task --list`.
