@@ -8,7 +8,8 @@ const icon = (shape) => `<svg width="17" height="17" viewBox="0 0 24 24" aria-hi
 const pause = icon('<path d="M8 5v14m8-14v14" stroke-width="3"/>');
 const play = icon('<path d="M7 4v16l12-8z" fill="currentColor"/>');
 const reset = icon('<path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/>');
-const streaks = icon('<path d="M3 8q3-4 9 0t9 0M3 13q3-4 9 0t9 0M3 18q3-4 9 0t9 0"/>');
+// Horseshoe magnet — toggles the magnetic dipole field lines.
+const magnet = icon('<path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 3h4v5H6zM14 3h4v5h-4z" fill="currentColor" stroke="none"/><path d="M9 21l3-4 3 4"/>');
 const shellName = (n) => 'KLMNOPQ'[n - 1];
 
 // Mounted only while the extra view is open. The structure card stays intact underneath.
@@ -80,8 +81,8 @@ export function mountDensity(dialog, { e, q, pt, mass, playing, speed, exit, dis
      <div class="cloud-help" hidden>
        <h3>${tr('Reading the cloud', 'Como ler a nuvem')}</h3>
        <p>${tr(
-         'The dots are samples of probability. The streaks are a visual effect, not electron paths.',
-         'Os pontos representam probabilidades. Os rastros são um efeito visual e não indicam trajetórias dos elétrons.',
+         'The dots are samples of probability, not electron paths. The magnet toggle draws the magnetic dipole field of the unpaired electrons, integrated from B(r).',
+         'Os pontos representam probabilidades, não trajetórias dos elétrons. O botão do ímã desenha o campo dipolo magnético dos elétrons desemparelhados, integrado a partir de B(r).',
        )}</p>
        <p>${tr(
          'The radius marks the largest peak radius among the displayed subshells, in picometres. Each selection is scaled to fit.',
@@ -101,7 +102,7 @@ export function mountDensity(dialog, { e, q, pt, mass, playing, speed, exit, dis
          ${control('reset', tr('Reset view', 'Restaurar vista'), reset)}
          ${control('in', tr('Zoom in', 'Aproximar'), '+')}
        </div>
-       ${control('trails', tr('Light trails', 'Rastros de luz'), streaks)}
+       ${control('trails', tr('Magnetic dipole field', 'Campo dipolo magnético'), magnet)}
        ${control('help', tr('Help', 'Ajuda'), '?')}
      </div>
    </div>`;
