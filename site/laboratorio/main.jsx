@@ -1,6 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { titrationCurve } from '../../packages/lab/src/ph.js';
+import {
+  loadExperiments, saveExperiment, removeExperiment, exportNotebook,
+} from '../../packages/lab/src/notebook.js';
 
 // Phase 6: laboratory, first bench — acid/base titration.
 // Explore mode: move the burette, watch pH and the curve.
@@ -13,6 +16,7 @@ const ACIDS = [
 function App() {
   const [acidIndex, setAcidIndex] = useState(0);
   const [volume, setVolume] = useState(0);
+  const [experiments, setExperiments] = useState(() => loadExperiments());
   const curve = useMemo(() => titrationCurve({
     analyteVolume: 25,
     analyteConcentration: 0.1,
@@ -79,6 +83,48 @@ function App() {
         <path d={path} fill="none" stroke="#6cc7ab" strokeWidth="2.5" />
         <circle cx={x(current.volume)} cy={y(current.ph)} r="5" fill="#fff" />
       </svg>
+      <p>
+        <button
+          type="button"
+          onClick={() => setExperiments(saveExperiment({
+            kind: 'titration',
+            acid: ACIDS[acidIndex].label,
+            volume: Number(volume.toFixed(1)),
+            ph: Number(current.ph.toFixed(2)),
+          }))}
+        >
+          Registrar no caderno
+        </button>{' '}
+        <button
+          type="button"
+          onClick={() => {
+            const blob = new Blob([exportNotebook()], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'atomica-caderno.json';
+            link.click();
+            URL.revokeObjectURL(link.href);
+          }}
+        >
+          Exportar caderno (JSON)
+        </button>
+      </p>
+      {experiments.length > 0 && (
+        <section>
+          <h2>Caderno do laboratório</h2>
+          <ul>
+            {experiments.map((e) => (
+              <li key={e.id}>
+                {new Date(e.savedAt).toLocaleString('pt-BR')} — {e.acid},{' '}
+                {e.volume} mL, pH {e.ph}{' '}
+                <button type="button" onClick={() => setExperiments(removeExperiment(e.id))}>
+                  Remover
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p>
         Na meia-equivalência (12,5 mL) de um ácido fraco, pH = pKa.
         No ponto de equivalência o sal hidrolisa e o pH passa de 7.
