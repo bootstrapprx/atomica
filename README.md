@@ -27,6 +27,16 @@ Visit the local address printed by the server. Use HTTP or HTTPS because the sit
 - Build a molecule at `/shape/` with the bond controls or keys 1, 2, 3 and L. Drag the background to rotate, drag a surrounding atom to change the angles, and double-click an atom to remove it. A copied link preserves the model composition. Snapshots preserve the current view.
 - The tools include a flame viewer at `/flame/`, classroom exercises, a molar mass calculator, a balancer, a solubility chart, an orbital viewer and a basic liquid simulation. The preview at `/app` and the sample notice at `/privacy` use the recorded page languages.
 
+## New routes (migration)
+
+The incremental migration in `docs/migracao.md` adds React routes beside the
+legacy app: `/tabela/` (periodic table + element panel with atlas rows),
+`/compostos/` (Ketcher editor, RDKit.js validation in a worker, 3D conformer
+with MMFF94, local library), `/ferramentas/` (molar mass, balancer, VSEPR)
+and `/laboratorio/` (titration bench with local notebook). The site is an
+installable PWA; atlas and table work offline after the first visit. An
+optional FastAPI backend lives in `services/chem-api/` and is never required.
+
 ## Verification
 
 Build before testing. Run `npm test` for element data, links, formulas, reactions, units and geometry. Set `CHROME_BIN` to an installed Chromium or Chrome executable if it is not at `/usr/bin/chromium-browser`. Run `npm run test:browser` for the desktop and phone interactions and overflow checks. The optional command `node tests/preview.mjs` takes full-page screenshots at 1440, 768 and 390 pixels.
