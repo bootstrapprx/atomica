@@ -1,0 +1,56 @@
+import React, { Suspense, lazy, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+
+// Ketcher is heavy (editor + Indigo WASM): it loads lazily, only on this
+// route, never in the atlas/table bundles.
+const Editor = lazy(async () => {
+  const [{ Editor: KetcherEditor }, { StandaloneStructServiceProvider }] =
+    await Promise.all([import('ketcher-react'), import('ketcher-standalone')]);
+  await import('ketcher-react/dist/index.css');
+  const provider = new StandaloneStructServiceProvider();
+  return {
+    default: ({ onInit }) => (
+      <KetcherEditor
+        staticResourcesUrl={import.meta.env.BASE_URL}
+        structServiceProvider={provider}
+        onInit={onInit}
+      />
+    ),
+  };
+});
+
+function App() {
+  const ketcher = useRef(null);
+  const [smiles, setSmiles] = useState('');
+  const [error, setError] = useState('');
+  async function readSmiles() {
+    try {
+      setError('');
+      setSmiles(await ketcher.current.getSmiles());
+    } catch (e) {
+      setError(String(e?.message || e));
+    }
+  }
+  return (
+    <main style={{ fontFamily: 'system-ui, sans-serif', margin: '1rem' }}>
+      <h1>Compostos</h1>
+      <p>Desenhe uma estrutura. O editor roda inteiro no navegador (Indigo WASM).</p>
+      <div style={{ height: '70vh', border: '1px solid #ccc' }}>
+        <Suspense fallback={<p style={{ padding: '1rem' }}>Carregando editor…</p>}>
+          <Editor onInit={(instance) => { ketcher.current = instance; }} />
+        </Suspense>
+      </div>
+      <p>
+        <button type="button" onClick={readSmiles}>Obter SMILES</button>{' '}
+        {smiles && <code>{smiles}</code>}
+        {error && <span role="alert">{error}</span>}
+      </p>
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
