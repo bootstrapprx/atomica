@@ -3,5 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { "./ph": "./src/ph.js" }
+  "exports": {
+    "./ph": "./src/ph.js",
+    "./notebook": "./src/notebook.js"
+  }
 }
