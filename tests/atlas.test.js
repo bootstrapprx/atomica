@@ -31,6 +31,23 @@ test('Cosmic origin classes stay honest at the boundaries', () => {
   assert.equal(originCode(bySymbol('Og')), 'superheavy');
 });
 
+test('Synthetic and decay-only elements never claim natural occurrence', () => {
+  const where = (s, pt) => atlasRows(bySymbol(s), pt)[1][1];
+  for (const pt of [false, true]) {
+    for (const s of ['Rf', 'Db', 'Ts', 'Lv']) {
+      assert.doesNotMatch(where(s, pt), /concentrated in ores|concentrado em minérios|sulfide|sulfeto|seawater|água do mar/i, s);
+    }
+    for (const s of ['Cm', 'Bk', 'Cf', 'Lr']) {
+      assert.doesNotMatch(where(s, pt), /found in uranium|encontrado em minérios/i, s);
+    }
+    assert.doesNotMatch(where('Pm', pt), /monazite|monazita|not truly rare|não é realmente raro/i);
+    assert.doesNotMatch(where('At', pt), /seawater|água do mar/i);
+    assert.doesNotMatch(where('Fr', pt), /silicate|silicáticos|electrolysis|eletrólise/i);
+  }
+  assert.match(where('Rf', true), /Sem ocorrência natural/);
+  assert.match(where('Ts', false), /No natural occurrence/);
+});
+
 test('Atlas rows are bilingual and name Brazil where curated', () => {
   const ironEn = atlasRows(bySymbol('Fe'), false);
   const ironPt = atlasRows(bySymbol('Fe'), true);

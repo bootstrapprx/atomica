@@ -563,16 +563,42 @@ function imageHonesty(e, pt) {
     : 'A mineral, compound, alloy or object is not a pure sample: the caption must state nature, purity, physical form and licence.';
 }
 
+// Occurrence must never contradict the origin row: category is not
+// evidence of natural occurrence for synthetic or decay-only elements.
+function occurrence(e, pt) {
+  const highlight = HIGHLIGHTS[e.s];
+  if (highlight && highlight[2 + (pt ? 1 : 0)])
+    return highlight[2 + (pt ? 1 : 0)];
+  if (e.n >= 104)
+    return pt
+      ? 'Sem ocorrência natural e sem minério: produzido poucos átomos por vez em aceleradores e identificado por suas cadeias de decaimento.'
+      : 'No natural occurrence and no ore: made a few atoms at a time in accelerators and identified by its decay chains.';
+  if (e.n >= 95)
+    return pt
+      ? 'Produzido em reatores e laboratórios; sem ocorrência natural aproveitável nem estoque natural.'
+      : 'Produced in reactors and laboratories; no usable natural occurrence and no natural stockpile.';
+  if (e.n >= 93)
+    return pt
+      ? 'Produzido em reatores; apenas traços ocorrem naturalmente em minérios de urânio.'
+      : 'Produced in reactors; only traces occur naturally in uranium ores.';
+  if (e.n === 43 || e.n === 61)
+    return pt
+      ? 'Sem estoque natural: traços por fissão do urânio e produção artificial para medicina e pesquisa.'
+      : 'No natural stockpile: traces from uranium fission, and artificial production for medicine and research.';
+  if (e.n === 85 || e.n === 87 || e.n === 89 || e.n === 91)
+    return pt
+      ? 'Apenas traços, como etapa das cadeias de decaimento do urânio e do tório; sem minério próprio.'
+      : 'Traces only, as a step in the uranium and thorium decay chains; no ore of its own.';
+  return OCCURRENCE_BY_CATEGORY[e.cat][pt ? 1 : 0];
+}
+
 export function atlasRows(e, pt = false) {
   const i = pt ? 1 : 0;
   const word = (en, br) => (pt ? br : en);
   const highlight = HIGHLIGHTS[e.s];
   const rows = [
     [word('Cosmic origin', 'Origem cósmica'), ORIGINS[originCode(e)][i]],
-    [
-      word('Where it is found', 'Onde é encontrado'),
-      (highlight && highlight[2 + i]) || OCCURRENCE_BY_CATEGORY[e.cat][i],
-    ],
+    [word('Where it is found', 'Onde é encontrado'), occurrence(e, pt)],
     [word('Identification', 'Identificação'), identification(e, pt)],
     [word('Image honesty', 'Honestidade da imagem'), imageHonesty(e, pt)],
   ];
