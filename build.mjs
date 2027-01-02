@@ -6,7 +6,7 @@ import { atoms } from './site/data/chemistry.js';
 import { article } from './tools/articles.mjs';
 import { illustrate } from './tools/phones.mjs';
 
-const routes = ['', 'app/', 'elements/', 'privacy/', 'shape/', 'flame/', 'compostos/', 'tabela/'];
+const routes = ['', 'app/', 'elements/', 'privacy/', 'shape/', 'flame/', 'compostos/', 'tabela/', 'ferramentas/'];
 await build({
   configFile: false,
   root: resolve('site'),
