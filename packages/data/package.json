@@ -1,0 +1,13 @@
+{
+  "name": "@atomica/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./chemistry": "./src/chemistry.js",
+    "./atlas": "./src/atlas.js",
+    "./elements": "./src/elements.js",
+    "./atomic": "./src/atomic.js",
+    "./physical": "./src/physical.js"
+  }
+}

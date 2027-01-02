@@ -1,4 +1,4 @@
-import { atoms, lower } from '../../../site/data/chemistry.js';
+import { atoms, lower } from '../../data/src/chemistry.js';
 const data = new Map(atoms.map((a) => [a.s, a]));
 export function parse(raw) {
   const s = raw.trim().replace(/[₀-₉]/g, (c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c));
