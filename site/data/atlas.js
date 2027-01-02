@@ -67,6 +67,10 @@ const ORIGINS = {
     'No stable isotope. It is made by the s-process inside stars, in traces by uranium fission on Earth, and artificially for medicine and research.',
     'Sem isótopo estável. É produzido pelo processo s dentro de estrelas, em traços pela fissão do urânio na Terra, e artificialmente para medicina e pesquisa.',
   ],
+  bismuth: [
+    'Inherited neutron-capture material from before the Solar System. Natural bismuth is almost entirely Bi-209, whose half-life of about 2 x 10^19 years makes it effectively stable on any human or geological timescale.',
+    'Material de captura de nêutrons herdado de antes do Sistema Solar. O bismuto natural é quase inteiramente Bi-209, cuja meia-vida de cerca de 2 x 10^19 anos o torna efetivamente estável em qualquer escala humana ou geológica.',
+  ],
   decayChain: [
     'Ancient r-process material inherited by the Solar System, kept present today mainly as a step in the uranium and thorium decay chains.',
     'Material antigo do processo r herdado pelo Sistema Solar, mantido presente hoje principalmente como etapa das cadeias de decaimento do urânio e do tório.',
@@ -98,6 +102,7 @@ export function originCode(e) {
   if (e.n <= 28) return 'ironGroup';
   if (e.n === 43 || e.n === 61) return 'noStable';
   if (e.n <= 82) return 'neutronCapture';
+  if (e.n === 83) return 'bismuth';
   if (e.n === 90 || e.n === 92) return 'actinide';
   if (e.n <= 92) return 'decayChain';
   if (e.n <= 94) return 'traceArtificial';
