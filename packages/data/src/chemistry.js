@@ -102,6 +102,19 @@ const reference = {
   Tl: 205,
   Pb: 208,
 };
+/** @typedef {{n:number,l:number,count:number}} Subshell */
+/** @typedef {object} Atom
+ * @property {string} s @property {number} n @property {string} name
+ * @property {string} slug @property {number} r @property {number} c
+ * @property {string} cat @property {number} period
+ * @property {string|number} group @property {string} mass
+ * @property {number} numeric @property {string} config
+ * @property {number} phase @property {string} block @property {string} pt
+ * @property {string[]} category @property {number[]} charges
+ * @property {number} isotope
+ * @property {Subshell[]} [subshells] @property {number[]} [shells]
+ */
+/** @type {Atom[]} */
 export const atoms = ELEMENTS.map((item, i) => {
   const { s, n, c, r } = item,
     cat = n === 117 ? 'halogen' : item.cat;

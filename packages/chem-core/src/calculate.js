@@ -79,10 +79,10 @@ export function balance(raw) {
     const div = coeff.reduce(gcd);
     coeff = coeff.map((x) => x / div);
     const sums = elements.map((el) =>
-      maps.reduce((a, m, i) => a + (i < left.length ? 1 : -1) * (m[el] || 0) * coeff[i], 0),
+      maps.reduce((/** @type {number} */ a, m, i) => a + (i < left.length ? 1 : -1) * (m[el] || 0) * coeff[i], 0),
     );
     if (sums.some((x) => x !== 0)) break;
-    const terms = formulas.map((x, i) => (coeff[i] === 1 ? '' : coeff[i]) + lower(x));
+    const terms = formulas.map((x, i) => (coeff[i] === 1 ? '' : String(coeff[i])) + lower(x));
     return terms.slice(0, left.length).join(' + ') + ' → ' + terms.slice(left.length).join(' + ');
   }
   throw Error('Cannot balance this equation');
