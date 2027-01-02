@@ -26,6 +26,8 @@ test('Cosmic origin classes stay honest at the boundaries', () => {
   assert.equal(originCode(bySymbol('Au')), 'neutronCapture');
   assert.equal(originCode(bySymbol('Tc')), 'noStable');
   assert.equal(originCode(bySymbol('Pm')), 'noStable');
+  assert.equal(originCode(bySymbol('Bi')), 'bismuth');
+  assert.equal(originCode(bySymbol('Po')), 'decayChain');
   assert.equal(originCode(bySymbol('U')), 'actinide');
   assert.equal(originCode(bySymbol('Pu')), 'traceArtificial');
   assert.equal(originCode(bySymbol('Og')), 'superheavy');
