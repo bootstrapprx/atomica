@@ -1,16 +1,18 @@
 import { build } from 'vite';
+import react from '@vitejs/plugin-react';
 import { mkdir, copyFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { atoms } from './site/data/chemistry.js';
 import { article } from './tools/articles.mjs';
 import { illustrate } from './tools/phones.mjs';
 
-const routes = ['', 'app/', 'elements/', 'privacy/', 'shape/', 'flame/'];
+const routes = ['', 'app/', 'elements/', 'privacy/', 'shape/', 'flame/', 'compostos/'];
 await build({
   configFile: false,
   root: resolve('site'),
   publicDir: false,
   plugins: [
+    react(),
     {
       name: 'phone-drawings',
       resolveId(id) {
