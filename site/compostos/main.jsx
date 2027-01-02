@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { validateSmiles } from './rdkit-client.js';
 
 // Ketcher is heavy (editor + Indigo WASM): it loads lazily, only on this
 // route, never in the atlas/table bundles.
@@ -23,10 +24,13 @@ function App() {
   const ketcher = useRef(null);
   const [smiles, setSmiles] = useState('');
   const [error, setError] = useState('');
+  const [identity, setIdentity] = useState(null);
   async function readSmiles() {
     try {
       setError('');
-      setSmiles(await ketcher.current.getSmiles());
+      const drawn = await ketcher.current.getSmiles();
+      setSmiles(drawn);
+      setIdentity(await validateSmiles(drawn));
     } catch (e) {
       setError(String(e?.message || e));
     }
@@ -44,6 +48,16 @@ function App() {
         <button type="button" onClick={readSmiles}>Obter SMILES</button>{' '}
         {smiles && <code>{smiles}</code>}
         {error && <span role="alert">{error}</span>}
+      </p>
+      {identity?.ok && (
+        <p>
+          InChIKey: <code>{identity.inchikey}</code>
+          {' · '}massa exata: {identity.descriptors.exactmw?.toFixed(4)}
+          {' · '}logP: {identity.descriptors.CrippenClogP?.toFixed(2)}
+        </p>
+      )}
+      {identity && !identity.ok && <p role="alert">{identity.error}</p>}
+      <p hidden>
       </p>
     </main>
   );
