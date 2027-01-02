@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { validateSmiles } from './rdkit-client.js';
 import { generateConformer } from './conformer.js';
 import Molecule3D from './Molecule3D.jsx';
+import { loadLibrary, saveCompound, removeCompound } from './library.js';
 
 // Ketcher is heavy (editor + Indigo WASM): it loads lazily, only on this
 // route, never in the atlas/table bundles.
@@ -28,6 +29,8 @@ function App() {
   const [error, setError] = useState('');
   const [identity, setIdentity] = useState(null);
   const [conformer, setConformer] = useState(null);
+  const [library, setLibrary] = useState(() => loadLibrary());
+  const [name, setName] = useState('');
   async function readSmiles() {
     try {
       setError('');
@@ -74,6 +77,52 @@ function App() {
         </p>
       )}
       <Molecule3D conformer={conformer} />
+      {identity?.ok && (
+        <p>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Nome do composto"
+            aria-label="Nome do composto"
+          />{' '}
+          <button
+            type="button"
+            onClick={() => setLibrary(saveCompound({
+              name: name || identity.inchikey, smiles, inchikey: identity.inchikey,
+            }))}
+          >
+            Salvar na biblioteca
+          </button>
+        </p>
+      )}
+      {library.length > 0 && (
+        <section>
+          <h2>Biblioteca local</h2>
+          <ul>
+            {library.map((compound) => (
+              <li key={compound.inchikey}>
+                <strong>{compound.name}</strong> <code>{compound.inchikey}</code>{' '}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await ketcher.current?.setMolecule(compound.smiles);
+                    setSmiles(compound.smiles);
+                    setIdentity(await validateSmiles(compound.smiles));
+                  }}
+                >
+                  Abrir
+                </button>{' '}
+                <button
+                  type="button"
+                  onClick={() => setLibrary(removeCompound(compound.inchikey))}
+                >
+                  Remover
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p hidden>
       </p>
     </main>
