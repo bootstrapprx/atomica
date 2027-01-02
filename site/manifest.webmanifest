@@ -1,0 +1,14 @@
+{
+  "name": "Atomica — Tabela periódica e laboratório",
+  "short_name": "Atomica",
+  "description": "Tabela periódica interativa, atlas dos 118 elementos, compostos e ferramentas de química.",
+  "lang": "pt-BR",
+  "start_url": "/tabela/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10141c",
+  "theme_color": "#10141c",
+  "icons": [
+    { "src": "/atom.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
