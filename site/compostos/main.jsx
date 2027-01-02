@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { validateSmiles } from './rdkit-client.js';
+import { generateConformer } from './conformer.js';
+import Molecule3D from './Molecule3D.jsx';
 
 // Ketcher is heavy (editor + Indigo WASM): it loads lazily, only on this
 // route, never in the atlas/table bundles.
@@ -25,6 +27,7 @@ function App() {
   const [smiles, setSmiles] = useState('');
   const [error, setError] = useState('');
   const [identity, setIdentity] = useState(null);
+  const [conformer, setConformer] = useState(null);
   async function readSmiles() {
     try {
       setError('');
@@ -57,6 +60,20 @@ function App() {
         </p>
       )}
       {identity && !identity.ok && <p role="alert">{identity.error}</p>}
+      {identity?.ok && (
+        <p>
+          <button
+            type="button"
+            onClick={async () => {
+              try { setConformer(await generateConformer(smiles)); }
+              catch (e) { setError(String(e?.message || e)); }
+            }}
+          >
+            Gerar 3D
+          </button>
+        </p>
+      )}
+      <Molecule3D conformer={conformer} />
       <p hidden>
       </p>
     </main>
