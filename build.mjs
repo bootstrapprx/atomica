@@ -30,6 +30,9 @@ await build({
 await illustrate();
 await copyFile('site/css/element.css', 'dist/element.css');
 await copyFile('site/atom.svg', 'dist/atom.svg');
+await copyFile('site/manifest.webmanifest', 'dist/manifest.webmanifest');
+await copyFile('site/sw.js', 'dist/sw.js');
+await copyFile('site/register-sw.js', 'dist/register-sw.js');
 for (const e of atoms) {
   const path = 'elements/' + e.slug + '/';
   routes.push(path);
